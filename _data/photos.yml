@@ -1,31 +1,62 @@
 # The moving photos on the home page. They alternate between the top and bottom row.
-# Files are in assets/img/photos. Pictures are cropped to 4:3, or to 3:4 with "tall: true".
+# Files are in assets/img/photos. Pictures are cropped to 4:3, to 3:4 with "tall: true", or to 8:5 with "wide: true".
+- file: rover-bench.webp
+  alt: The rover's suspension, wheels and chassis on a workbench
 - file: wiring.webp
   alt: Two members soldering and wiring electronics
-- file: test-sit.webp
-  alt: A member sitting on the rover's rocker-bogie suspension
-  tall: true
+- file: first-rocker-bogie.webp
+  alt: A member holding up the first assembled rocker-bogie
 - file: cad.webp
-  alt: CAD model of the rover
+  alt: CAD model of the rover with tiger stripe panels
+  wide: true
 - file: power-board.webp
   alt: The rover's power distribution board being tested
   tall: true
+- file: test-sit.webp
+  alt: A member sitting on the rover's rocker-bogie suspension
+  tall: true
+- file: arm-subteam.webp
+  alt: Arm subteam members working at a computer
 - file: working-session.webp
   alt: Members working around a table with laptops
-- file: suspension.webp
-  alt: Machined suspension parts next to a rover wheel
 - file: mars.webp
   alt: Render of the rover on Mars
   tall: true
 - file: chassis.webp
   alt: The rover's aluminum chassis frame with rocker mounts
+- file: tablecloth.webp
+  alt: Two members holding up the team's tablecloth
+- file: team-goofy.webp
+  alt: The team posing on a staircase
+  tall: true
+- file: suspension.webp
+  alt: Machined suspension parts next to a rover wheel
+- file: robot-room-teamwork.webp
+  alt: Members working together in the robot room
+- file: simulation.webp
+  alt: Two members with a simulated part on screen
+- file: arm-motor.webp
+  alt: The arm's base motor and gearbox
+  tall: true
 - file: rocker-mount.webp
   alt: A machined aluminum rocker mount held in one hand
   tall: true
+- file: cad-rear.webp
+  alt: CAD model of the rover from the back
+  wide: true
+- file: new-student-bbq.webp
+  alt: Members at the team's table at the new student barbecue
+- file: rover-bench-side.webp
+  alt: The rover's suspension on a workbench with the wheels off
+- file: circuit-board.webp
+  alt: A circuit board printed with the team's logo
+  tall: true
 - file: robot-room.webp
   alt: Members working in the robot room
+- file: jetson.webp
+  alt: The rover's NVIDIA Jetson computer starting up
 - file: future-engineer-friday.webp
   alt: Four members behind the team's table at Future Engineer Friday
   tall: true
-- file: jetson.webp
-  alt: The rover's NVIDIA Jetson computer starting up
+- file: team-meeting.webp
+  alt: A team meeting in a classroom

@@ -20,7 +20,7 @@ layout: default
   {% for row in (0..1) %}
   <div>
     {% for photo in site.data.photos %}{% assign side = forloop.index0 | modulo: 2 %}{% if side == row %}
-    <img{% if photo.tall %} class="tall"{% endif %} src="{{ '/assets/img/photos/' | append: photo.file | relative_url }}" alt="{{ photo.alt }}" draggable="false">
+    <img class="{% if photo.tall %}tall{% elsif photo.wide %}wide{% endif %}" src="{{ '/assets/img/photos/' | append: photo.file | relative_url }}" alt="{{ photo.alt }}" draggable="false">
     {% endif %}{% endfor %}
   </div>
   {% endfor %}

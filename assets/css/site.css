@@ -104,6 +104,7 @@ a:hover > .magazine i:nth-child(3), .stack:has(.button:hover) + .packet .magazin
 .photos div { display: flex; width: max-content; will-change: transform; }
 .photos img { flex: none; height: clamp(170px, 19vw, 300px); max-width: none; margin-right: 8px; aspect-ratio: 4 / 3; object-fit: cover; }
 .photos .tall { aspect-ratio: 3 / 4; }
+.photos .wide { aspect-ratio: 8 / 5; }
 
 .logos { display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; gap: 72px 48px; }
 .logos li:first-child { grid-column: 1 / -1; }
