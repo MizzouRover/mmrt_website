@@ -30,6 +30,8 @@ If a change doesn't show up, open the **Actions** tab. A red X means there's a t
 - The partnership packet is `assets/docs/mmrt-partnership-packet.pdf`. Replace that file and keep its name.
 - Photos are in `assets/img/photos`. To swap one, save the new photo as WebP with the same name and shape.
 - The spinning rover on Home is 36 pictures in `assets/img/spin`, one every 10 degrees. `assets/js/spin.js` turns it.
+- The turning wheel on Docs is 72 pictures in `assets/img/wheel`, played by `assets/js/turn.js`.
+- The book covers are `assets/img/packet-cover.webp` and `assets/img/pdr-cover.webp`. Update them when those PDFs change.
 - Pages: `index.html`, `team.html`, `partners.html`, `docs.html`
 - Header and footer: `_layouts/default.html`
 - Colors, type and layout: `assets/css/site.css`

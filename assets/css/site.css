@@ -78,11 +78,18 @@ h2.small { margin-top: 40px; font-size: 20px; letter-spacing: 0; color: var(--di
 .join { padding-block: 104px; color: #000; background: var(--gold) url(../img/stripes.svg) center / cover; }
 .join p { font-weight: 500; }
 .feature { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px clamp(40px, 6vw, 96px); }
-.packet { justify-self: center; width: min(100%, 380px); rotate: 4deg; transition: rotate 0.25s, scale 0.25s; }
-.packet img { box-shadow: 0 24px 48px rgb(0 0 0 / 45%); }
-.packet:hover, .stack:has(.button:hover) + .packet { rotate: 0deg; scale: 1.04; }
+/* A 3D book: the picture is the cover, ::before is the page edges, ::after is the back cover. */
+.packet { justify-self: center; }
+.book { --width: 150px; --depth: 24px; display: block; padding: 20px 0; perspective: 1400px; }
+.book.large { --width: 340px; --depth: 44px; padding: 24px 40px; }
+.book span { position: relative; display: block; width: var(--width); transform-style: preserve-3d; transform: rotateX(4deg) rotateY(-32deg); transition: transform 0.4s; }
+.book img { width: 100%; border-radius: 2px 4px 4px 2px; transform: translateZ(calc(var(--depth) / 2)); }
+.book span::before, .book span::after { content: ""; position: absolute; }
+.book span::before { inset: 4px auto 4px calc(100% - var(--depth) / 2 - 3px); width: var(--depth); transform: rotateY(90deg); background: repeating-linear-gradient(90deg, #f4f1ea 0 2px, #c9c4b8 2px 3px); }
+.book span::after { inset: 0; border-radius: 2px 4px 4px 2px; background: #1c1c1c; box-shadow: -24px 24px 48px rgb(0 0 0 / 55%); transform: translateZ(calc(var(--depth) / -2)); }
+a:hover > .book span, .stack:has(.button:hover) + .packet .book span { transform: rotateX(2deg) rotateY(-14deg) scale(1.04); }
 
-@media (prefers-reduced-motion: reduce) { .packet { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .book span { transition: none; } }
 
 .photos { display: flex; gap: 8px; margin-bottom: 8px; }
 .photos img { flex: 4 1 0; min-width: 0; aspect-ratio: 4 / 3; object-fit: cover; }
@@ -104,7 +111,7 @@ h2.small { margin-top: 40px; font-size: 20px; letter-spacing: 0; color: var(--di
 
 .rows a { display: flex; align-items: center; gap: 16px; min-height: 68px; padding-block: 14px; border-bottom: 1px solid var(--line); font-size: 22px; font-weight: 600; }
 .rows a:hover { color: var(--gold); }
-.rows span { flex: 1; }
+.rows .name { flex: 1; }
 .mark { width: 26px; height: 26px; fill: currentColor; }
 .arrow { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; }
 
@@ -124,6 +131,8 @@ footer a:hover { color: var(--gold); }
   .logos img { width: calc(var(--width) * 0.52); }
 }
 @media (max-width: 480px) {
+  .book { --width: 112px; --depth: 18px; }
+  .book.large { --width: 260px; --depth: 36px; }
   .top nav { gap: 13px; }
   .top nav .button { padding-inline: 14px; }
   .people { grid-template-columns: 1fr; gap: 20px; }

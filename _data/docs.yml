@@ -5,6 +5,7 @@
   items:
     - name: 2026-27 Preliminary Design Review
       link: /assets/docs/mmrt-pdr-2026-27.pdf
+      cover: /assets/img/pdr-cover.webp
 
 - group: Code
   items:
