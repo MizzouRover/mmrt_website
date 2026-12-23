@@ -1,7 +1,7 @@
-# Sponsor logos on the Home and Sponsors pages, in the order shown.
-# logo:  a file in assets/img/sponsors. Use a white or light logo, since the site is black.
+# Partner logos on the Home and Partners pages, in the order shown.
+# logo:  a file in assets/img/partners. Use a white or light logo, since the site is black.
 # width: how wide to show the logo, in pixels. Adjust it until the logos look evenly sized.
-# link:  the sponsor's website. Leave the line out if there isn't one.
+# link:  the partner's website. Leave the line out if there isn't one.
 
 - name: Mizzou College of Engineering
   logo: mizzou-engineering.png
@@ -15,7 +15,8 @@
 
 - name: Back40 Engineering
   logo: back40.png
-  width: 150
+  width: 180
+  link: https://www.back40engineering.com
 
 - name: Sargent & Lundy
   logo: sargent-lundy.svg

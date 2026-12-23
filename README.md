@@ -12,7 +12,7 @@ The Mizzou Mars Rover Team website. It's plain HTML and CSS, hosted free on GitH
 | --- | --- |
 | Intro, meeting time, email, Instagram, donate link | `_data/site.yml` |
 | People and roles | `_data/team.yml` |
-| Sponsors | `_data/sponsors.yml` |
+| Partners | `_data/partners.yml` |
 | Docs and code links | `_data/docs.yml` |
 
 To add a picture or PDF, open its folder in `assets`, then click **Add file > Upload files**.
@@ -22,15 +22,16 @@ If a change doesn't show up, open the **Actions** tab. A red X means there's a t
 ## Every year
 
 - Update `_data/site.yml` and `_data/team.yml`.
-- Remove past sponsors and add new ones.
+- Remove past partners and add new ones.
 - Give the new officers access to this repo and to the GoDaddy account that holds mizzourover.com. Turn on auto-renew there. If the domain lapses, the site address stops working.
 
 ## Everything else
 
-- Pages: `index.html`, `team.html`, `sponsors.html`, `docs.html`
+- The spinning rover on Home is 36 pictures in `assets/img/spin`, one every 10 degrees. `assets/js/spin.js` turns it.
+- Pages: `index.html`, `team.html`, `partners.html`, `docs.html`
 - Header and footer: `_layouts/default.html`
 - Colors, type and layout: `assets/css/site.css`
 
 GitHub fills the pages in from the `_data` files using Jekyll, which is built into GitHub Pages.
 
-This repo is public. Don't add anything private, including budgets that name sponsors.
+This repo is public. Don't add anything private, including budgets that name partners.

@@ -1,5 +1,0 @@
-<ul class="logos">
-{%- for s in site.data.sponsors %}
-  <li>{% if s.link %}<a href="{{ s.link }}">{% endif %}<img src="{{ s.logo | prepend: '/assets/img/sponsors/' | relative_url }}" style="width: {{ s.width }}px" alt="{{ s.name | escape }}">{% if s.link %}</a>{% endif %}</li>
-{%- endfor %}
-</ul>

@@ -10,7 +10,10 @@ layout: default
       <span>@{{ site.data.site.instagram }}</span>
     </a>
   </div>
-  <img class="rover" src="{{ '/assets/img/rover.webp' | relative_url }}" width="2200" height="1541" alt="Line drawing of the MMRT rover">
+  <div class="spin" role="slider" tabindex="0" aria-label="Turn the rover" aria-valuemin="0" aria-valuemax="350" aria-valuenow="0">
+    <img src="{{ '/assets/img/spin/00.webp' | relative_url }}" width="1400" height="1082" alt="Line drawing of the MMRT rover" draggable="false">
+    <svg viewBox="0 0 64 24" aria-hidden="true"><path d="M4 8c6 12 50 12 56 0M4 18V8h10M60 18V8H50"/></svg>
+  </div>
 </section>
 
 <section class="join">
@@ -22,6 +25,8 @@ layout: default
 </section>
 
 <section class="wrap block">
-  <h2>Sponsors</h2>
-  {% include sponsors.html %}
+  <h2>Partners</h2>
+  {% include partners.html %}
 </section>
+
+<script src="{{ '/assets/js/spin.js' | relative_url }}" defer></script>
