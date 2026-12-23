@@ -17,10 +17,12 @@ layout: default
 </section>
 
 <section class="photos">
-  <img src="{{ '/assets/img/photos/wiring.webp' | relative_url }}" width="1100" height="825" alt="Two members soldering and wiring electronics" loading="lazy">
-  <img src="{{ '/assets/img/photos/test-sit.webp' | relative_url }}" width="720" height="960" alt="A member sitting on the rover's rocker-bogie suspension" loading="lazy">
-  <img src="{{ '/assets/img/photos/suspension.webp' | relative_url }}" width="1100" height="825" alt="Machined suspension parts next to a rover wheel" loading="lazy">
-  <img src="{{ '/assets/img/photos/rocker-mount.webp' | relative_url }}" width="720" height="960" alt="A machined aluminum rocker mount held in one hand" loading="lazy">
+  {% assign photos = site.data.photos %}
+  <div class="reel" style="animation-duration: {{ photos.size | times: 8 }}s">
+    {% for photo in photos %}<img{% if photo.tall %} class="tall"{% endif %} src="{{ '/assets/img/photos/' | append: photo.file | relative_url }}" alt="{{ photo.alt }}">{% endfor %}
+    {% comment %} The same pictures again, so the loop has no seam. {% endcomment %}
+    {% for photo in photos %}<img{% if photo.tall %} class="tall"{% endif %} src="{{ '/assets/img/photos/' | append: photo.file | relative_url }}" alt="">{% endfor %}
+  </div>
 </section>
 
 <section class="join">
@@ -28,7 +30,7 @@ layout: default
     <div class="stack">
       <h2>Join the team</h2>
       <p>{{ site.data.site.join }}</p>
-      <a class="button black" href="mailto:{{ site.data.site.email }}">Email the team</a>
+      <a class="button black" href="mailto:{{ site.data.site.email }}">Email us</a>
     </div>
     <div class="posters">
       <img src="{{ '/assets/img/photos/meeting.webp' | relative_url }}" width="1800" height="1350" alt="A new member meeting in a Mizzou auditorium" loading="lazy">

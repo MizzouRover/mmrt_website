@@ -1,0 +1,31 @@
+# The moving strip of pictures on the home page, in order.
+# Files are in assets/img/photos. Pictures are cropped to 4:3, or to 3:4 with "tall: true".
+- file: wiring.webp
+  alt: Two members soldering and wiring electronics
+- file: test-sit.webp
+  alt: A member sitting on the rover's rocker-bogie suspension
+  tall: true
+- file: cad.webp
+  alt: CAD model of the rover
+- file: power-board.webp
+  alt: The rover's power distribution board being tested
+  tall: true
+- file: working-session.webp
+  alt: Members working around a table with laptops
+- file: suspension.webp
+  alt: Machined suspension parts next to a rover wheel
+- file: mars.webp
+  alt: Render of the rover on Mars
+  tall: true
+- file: chassis.webp
+  alt: The rover's aluminum chassis frame with rocker mounts
+- file: rocker-mount.webp
+  alt: A machined aluminum rocker mount held in one hand
+  tall: true
+- file: robot-room.webp
+  alt: Members working in the robot room
+- file: future-engineer-friday.webp
+  alt: Four members behind the team's table at Future Engineer Friday
+  tall: true
+- file: jetson.webp
+  alt: The rover's NVIDIA Jetson computer starting up
