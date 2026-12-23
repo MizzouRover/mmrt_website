@@ -1,4 +1,4 @@
-# The moving strip of pictures on the home page, in order.
+# The moving photos on the home page. They alternate between the top and bottom row.
 # Files are in assets/img/photos. Pictures are cropped to 4:3, or to 3:4 with "tall: true".
 - file: wiring.webp
   alt: Two members soldering and wiring electronics

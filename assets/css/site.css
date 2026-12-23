@@ -99,17 +99,11 @@ a:hover > .magazine i:nth-child(3), .stack:has(.button:hover) + .packet .magazin
 .posters { position: relative; padding-bottom: 72px; }
 .poster { position: absolute; right: 24px; bottom: 0; width: 44%; transform: rotate(3deg); box-shadow: 0 16px 40px rgb(0 0 0 / 45%); }
 
-.photos { overflow: hidden; margin-bottom: 8px; }
-.reel { display: flex; width: max-content; animation: reel linear infinite; }
-.reel img { flex: none; height: clamp(260px, 30vw, 460px); max-width: none; margin-right: 8px; aspect-ratio: 4 / 3; object-fit: cover; }
-.reel .tall { aspect-ratio: 3 / 4; }
-.reel:hover, .reel:active { animation-play-state: paused; }
-@keyframes reel { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) {
-  .photos { overflow-x: auto; }
-  .reel { animation: none; }
-  .reel [alt=""] { display: none; }
-}
+.photos { display: grid; gap: 8px; margin-bottom: 8px; overflow: hidden; touch-action: pan-y; user-select: none; cursor: grab; }
+.photos:active { cursor: grabbing; }
+.photos div { display: flex; width: max-content; will-change: transform; }
+.photos img { flex: none; height: clamp(170px, 19vw, 300px); max-width: none; margin-right: 8px; aspect-ratio: 4 / 3; object-fit: cover; }
+.photos .tall { aspect-ratio: 3 / 4; }
 
 .logos { display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; gap: 72px 48px; }
 .logos li:first-child { grid-column: 1 / -1; }

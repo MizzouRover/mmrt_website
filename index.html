@@ -17,12 +17,13 @@ layout: default
 </section>
 
 <section class="photos">
-  {% assign photos = site.data.photos %}
-  <div class="reel" style="animation-duration: {{ photos.size | times: 8 }}s">
-    {% for photo in photos %}<img{% if photo.tall %} class="tall"{% endif %} src="{{ '/assets/img/photos/' | append: photo.file | relative_url }}" alt="{{ photo.alt }}">{% endfor %}
-    {% comment %} The same pictures again, so the loop has no seam. {% endcomment %}
-    {% for photo in photos %}<img{% if photo.tall %} class="tall"{% endif %} src="{{ '/assets/img/photos/' | append: photo.file | relative_url }}" alt="">{% endfor %}
+  {% for row in (0..1) %}
+  <div>
+    {% for photo in site.data.photos %}{% assign side = forloop.index0 | modulo: 2 %}{% if side == row %}
+    <img{% if photo.tall %} class="tall"{% endif %} src="{{ '/assets/img/photos/' | append: photo.file | relative_url }}" alt="{{ photo.alt }}" draggable="false">
+    {% endif %}{% endfor %}
   </div>
+  {% endfor %}
 </section>
 
 <section class="join">
@@ -45,3 +46,4 @@ layout: default
 </section>
 
 <script src="{{ '/assets/js/spin.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/assets/js/reel.js' | relative_url }}?v={{ site.time | date: '%s' }}" type="module"></script>
