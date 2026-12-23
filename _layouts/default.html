@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} - {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ site.description }}">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="{{ site.title }}">
+<meta property="og:description" content="{{ site.description }}">
+<meta property="og:image" content="{{ '/assets/img/share.png' | absolute_url }}">
+<link rel="icon" href="{{ '/assets/img/favicon.png' | relative_url }}">
+<link rel="preload" href="{{ '/assets/fonts/Archivo.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body>
+<header class="wrap top">
+  <a class="logo" href="{{ '/' | relative_url }}"><img src="{{ '/assets/img/patch.png' | relative_url }}" width="107" height="76" alt="{{ site.title }} home"></a>
+  <nav>
+    {%- assign pages = "Team,Sponsors,Docs" | split: "," -%}
+    {%- for name in pages %}
+    <a href="{{ name | downcase | prepend: '/' | append: '.html' | relative_url }}"{% if page.title == name %} aria-current="page"{% endif %}>{{ name }}</a>
+    {%- endfor %}
+    <a class="button gold" href="{{ site.data.site.donate }}">Donate</a>
+  </nav>
+</header>
+<main>
+{{ content }}
+</main>
+<footer class="wrap">
+  <a href="https://www.instagram.com/{{ site.data.site.instagram }}/">Instagram</a>
+  <a href="{{ site.data.site.github }}">GitHub</a>
+  <a href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a>
+</footer>
+</body>
+</html>

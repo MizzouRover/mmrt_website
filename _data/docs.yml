@@ -1,0 +1,16 @@
+# The Docs page, in the order shown.
+# To add a PDF, upload it to assets/docs and set link to /assets/docs/your-file.pdf
+
+- group: Reports
+  items:
+    - name: 2026-27 Preliminary Design Review
+      link: /assets/docs/mmrt-pdr-2026-27.pdf
+
+- group: Code
+  items:
+    - name: Rover software
+      link: https://github.com/MizzouRover/mmrt_ros2
+    - name: Arm
+      link: https://github.com/MizzouRover/mmrt_arm
+    - name: Science module
+      link: https://github.com/MizzouRover/mmrt_science

@@ -1,0 +1,27 @@
+---
+layout: default
+---
+<section class="wrap hero">
+  <div class="stack">
+    <h1>{{ site.title }}</h1>
+    <p class="lead">{{ site.data.site.intro }}</p>
+    <a class="instagram" href="https://www.instagram.com/{{ site.data.site.instagram }}/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle class="dot" cx="17.4" cy="6.6" r="1.2"/></svg>
+      <span>@{{ site.data.site.instagram }}</span>
+    </a>
+  </div>
+  <img class="rover" src="{{ '/assets/img/rover.webp' | relative_url }}" width="2200" height="1541" alt="Line drawing of the MMRT rover">
+</section>
+
+<section class="join">
+  <div class="wrap stack">
+    <h2>Join the team</h2>
+    <p>{{ site.data.site.join }}</p>
+    <a class="button black" href="mailto:{{ site.data.site.email }}">Email the team</a>
+  </div>
+</section>
+
+<section class="wrap block">
+  <h2>Sponsors</h2>
+  {% include sponsors.html %}
+</section>

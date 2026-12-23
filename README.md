@@ -1,0 +1,36 @@
+# mizzourover.com
+
+The Mizzou Mars Rover Team website. It's plain HTML and CSS, hosted free on GitHub Pages. There is nothing to install.
+
+## Change something
+
+1. Open the file below on GitHub and click the pencil icon.
+2. Edit the text. Keep the spacing at the start of each line.
+3. Click **Commit changes**. The site updates in a minute or two.
+
+| To change | Edit |
+| --- | --- |
+| Intro, meeting time, email, Instagram, donate link | `_data/site.yml` |
+| People and roles | `_data/team.yml` |
+| Sponsors | `_data/sponsors.yml` |
+| Docs and code links | `_data/docs.yml` |
+
+To add a picture or PDF, open its folder in `assets`, then click **Add file > Upload files**.
+
+If a change doesn't show up, open the **Actions** tab. A red X means there's a typo, usually a missing space or colon, or a colon inside the text (put quotes around that text). The old site stays up until it's fixed. To undo a change, open it under **Commits** and restore the old text.
+
+## Every year
+
+- Update `_data/site.yml` and `_data/team.yml`.
+- Remove past sponsors and add new ones.
+- Give the new officers access to this repo and to the GoDaddy account that holds mizzourover.com. Turn on auto-renew there. If the domain lapses, the site address stops working.
+
+## Everything else
+
+- Pages: `index.html`, `team.html`, `sponsors.html`, `docs.html`
+- Header and footer: `_layouts/default.html`
+- Colors, type and layout: `assets/css/site.css`
+
+GitHub fills the pages in from the `_data` files using Jekyll, which is built into GitHub Pages.
+
+This repo is public. Don't add anything private, including budgets that name sponsors.

@@ -1,0 +1,15 @@
+---
+layout: default
+title: Team
+---
+<section class="wrap split">
+  <div>
+    <h1>Team</h1>
+    <ul class="people">
+    {%- for p in site.data.team %}
+      <li><strong>{{ p.name }}</strong> <span>{{ p.role }}</span></li>
+    {%- endfor %}
+    </ul>
+  </div>
+  <img src="{{ '/assets/img/rover-front.webp' | relative_url }}" width="2200" height="1709" alt="">
+</section>

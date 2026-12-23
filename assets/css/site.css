@@ -1,0 +1,103 @@
+@font-face {
+  font-family: Archivo;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(../fonts/Archivo.woff2) format("woff2");
+}
+
+:root {
+  --gold: #eaab00;
+  --dim: #c9c9c9;
+  --line: #333;
+}
+
+* { box-sizing: border-box; }
+html { color-scheme: dark; background: #000; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+  font: 20px/1.5 Archivo, Helvetica, Arial, sans-serif;
+}
+main { flex: 1; overflow-x: clip; }
+img, svg { display: block; }
+img { max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+h1, h2, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+h1 { font-size: clamp(44px, 5.6vw, 84px); line-height: 1; letter-spacing: -0.025em; text-wrap: balance; }
+h2 { font-size: clamp(30px, 3vw, 42px); line-height: 1.1; letter-spacing: -0.015em; }
+h2.small { margin-top: 40px; font-size: 20px; letter-spacing: 0; color: var(--dim); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+.join :focus-visible { outline-color: #000; }
+
+.wrap { width: 100%; max-width: 1584px; margin-inline: auto; padding-inline: clamp(20px, 5vw, 72px); }
+.stack { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.block { padding-block: 96px; }
+.block > ul { margin-top: 48px; }
+.page { padding-top: 56px; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  padding-inline: 22px;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: #242424;
+}
+.gold { background: var(--gold); color: #000; }
+.gold:hover { background: #ffc42e; }
+.black { margin-top: 12px; background: #000; color: #fff; }
+.black:hover { background: #2b2b2b; }
+
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding-top: 20px; }
+.top nav { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 36px); font-size: 17px; font-weight: 500; }
+.top nav a:not(.button) { line-height: 48px; }
+.top nav a:not(.button):hover, .top nav a[aria-current] { color: var(--gold); }
+
+.hero { display: grid; grid-template-columns: 2fr 3fr; align-items: center; gap: 24px; padding-block: 24px 72px; }
+.hero .stack { gap: 24px; }
+.lead { font-size: 22px; color: var(--dim); }
+.rover { width: 114%; max-width: none; }
+.instagram { display: inline-flex; align-items: center; gap: 14px; min-height: 48px; font-size: 26px; font-weight: 600; color: var(--gold); }
+.instagram:hover { color: #ffc42e; }
+.instagram svg { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 1.9; }
+.instagram .dot { fill: currentColor; stroke: none; }
+
+.join { padding-block: 104px; color: #000; background: var(--gold) url(../img/stripes.svg) center / cover; }
+.join p { font-weight: 500; }
+
+.logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); align-items: center; gap: 56px 48px; }
+.logos a { display: inline-block; }
+.logos a:hover img { opacity: 0.7; }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 48px clamp(40px, 6vw, 96px); padding-block: 56px 96px; }
+.people { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; margin-top: 48px; }
+.people strong { display: block; font-size: 24px; line-height: 1.3; }
+.people span { color: var(--dim); }
+
+.rows a { display: flex; align-items: center; gap: 16px; min-height: 68px; padding-block: 14px; border-bottom: 1px solid var(--line); font-size: 22px; font-weight: 600; }
+.rows a:hover { color: var(--gold); }
+.rows span { flex: 1; }
+.mark { width: 26px; height: 26px; fill: currentColor; }
+.arrow { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+footer { display: flex; flex-wrap: wrap; gap: 0 32px; padding-block: 24px 32px; font-size: 16px; line-height: 44px; color: var(--dim); }
+footer a:hover { color: var(--gold); }
+
+@media (max-width: 800px) {
+  .hero, .split { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-bottom: 56px; }
+  .join { padding-block: 72px; }
+  .block { padding-block: 64px; }
+  .page, .split { padding-top: 32px; }
+}
+@media (max-width: 480px) {
+  .people { grid-template-columns: 1fr; gap: 20px; }
+  .logos { grid-template-columns: 1fr 1fr; gap: 40px 32px; }
+}

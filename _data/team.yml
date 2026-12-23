@@ -1,0 +1,25 @@
+# The Team page, in the order shown. Copy a block to add someone.
+
+- name: Tiger Li
+  role: President, Arm lead
+
+- name: Oliver Will
+  role: Suspension lead
+
+- name: Philip Stambaugh
+  role: Chassis lead
+
+- name: Garrison Taylor
+  role: Software lead
+
+- name: Henry Bendel
+  role: Electrical co-lead
+
+- name: Andy Liu
+  role: Electrical co-lead
+
+- name: Shane Bass
+  role: Science lead
+
+- name: Paul Scheiter
+  role: Faculty advisor
