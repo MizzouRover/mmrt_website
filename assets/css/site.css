@@ -97,8 +97,7 @@ a:hover > .magazine i:nth-child(3), .stack:has(.button:hover) + .packet .magazin
 @media (prefers-reduced-motion: reduce) { .magazine * { transition: none; } }
 
 .posters { position: relative; padding-bottom: 72px; }
-.poster { position: absolute; right: 24px; bottom: 0; width: 44%; transform: rotate(3deg); box-shadow: 0 16px 40px rgb(0 0 0 / 45%); transition: transform 0.3s; }
-.poster:hover { transform: rotate(0deg) scale(1.03); }
+.poster { position: absolute; right: 24px; bottom: 0; width: 44%; transform: rotate(3deg); box-shadow: 0 16px 40px rgb(0 0 0 / 45%); }
 
 .photos { display: flex; gap: 8px; margin-bottom: 8px; }
 .photos img { flex: 4 1 0; min-width: 0; aspect-ratio: 4 / 3; object-fit: cover; }
