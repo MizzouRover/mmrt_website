@@ -17,9 +17,10 @@
 <header class="wrap top">
   <a class="logo" href="{{ '/' | relative_url }}"><img src="{{ '/assets/img/patch.png' | relative_url }}" width="107" height="76" alt="{{ site.title }} home"></a>
   <nav>
-    {%- assign pages = "Team,Partners,Docs" | split: "," -%}
+    {%- assign pages = "Home,Team,Partners,Docs" | split: "," -%}
     {%- for name in pages %}
-    <a href="{{ name | downcase | prepend: '/' | append: '.html' | relative_url }}"{% if page.title == name %} aria-current="page"{% endif %}>{{ name }}</a>
+    {%- if name == "Home" %}{% assign link = "/" %}{% else %}{% assign link = name | downcase | prepend: "/" | append: ".html" %}{% endif %}
+    <a href="{{ link | relative_url }}"{% if page.url == link %} aria-current="page"{% endif %}>{{ name }}</a>
     {%- endfor %}
     <a class="button gold" href="{{ site.data.site.donate }}">Donate</a>
   </nav>

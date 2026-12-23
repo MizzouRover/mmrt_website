@@ -16,15 +16,25 @@ layout: default
   </div>
 </section>
 
+<section class="photos">
+  <img src="{{ '/assets/img/photos/milling.webp' | relative_url }}" width="1100" height="825" alt="A member watching a CNC mill cut a part" loading="lazy">
+  <img src="{{ '/assets/img/photos/test-sit.webp' | relative_url }}" width="720" height="960" alt="A member sitting on the rover's rocker-bogie suspension" loading="lazy">
+  <img src="{{ '/assets/img/photos/suspension.webp' | relative_url }}" width="1100" height="825" alt="Machined suspension parts next to a rover wheel" loading="lazy">
+  <img src="{{ '/assets/img/photos/arm.webp' | relative_url }}" width="720" height="960" alt="A member working beside the robotic arm prototype" loading="lazy">
+</section>
+
 <section class="join">
-  <div class="wrap stack">
-    <h2>Join the team</h2>
-    <p>{{ site.data.site.join }}</p>
-    <a class="button black" href="mailto:{{ site.data.site.email }}">Email the team</a>
+  <div class="wrap feature">
+    <div class="stack">
+      <h2>Join the team</h2>
+      <p>{{ site.data.site.join }}</p>
+      <a class="button black" href="mailto:{{ site.data.site.email }}">Email the team</a>
+    </div>
+    <img src="{{ '/assets/img/photos/meeting.webp' | relative_url }}" width="1800" height="1350" alt="A new member meeting in a Mizzou auditorium" loading="lazy">
   </div>
 </section>
 
-<section class="wrap block">
+<section class="wrap block center">
   <h2>Partners</h2>
   {% include partners.html %}
 </section>
