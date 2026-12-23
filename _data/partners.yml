@@ -1,39 +1,41 @@
-# Partner logos on the Home and Partners pages, in the order shown.
+# Partner logos on the Home and Partners pages, biggest contribution first.
+# The first partner gets its own row.
 # logo:  a file in assets/img/partners. Use a white or light logo, since the site is black.
-# width: how wide to show the logo, in pixels. Adjust it until the logos look evenly sized.
+# width: how wide to show the logo, in pixels. Bigger contributions get bigger logos.
+#        This file is public, so don't write dollar amounts here.
 # link:  the partner's website. Leave the line out if there isn't one.
 
 - name: Mizzou College of Engineering
   logo: mizzou-engineering.png
-  width: 230
+  width: 640
   link: https://engineering.missouri.edu
 
 - name: Hitachi Energy
   logo: hitachi.png
-  width: 165
+  width: 300
   link: https://www.hitachienergy.com
-
-- name: Back40 Engineering
-  logo: back40.png
-  width: 180
-  link: https://www.back40engineering.com
 
 - name: Sargent & Lundy
   logo: sargent-lundy.svg
-  width: 190
+  width: 230
   link: https://www.sargentlundy.com
 
-- name: ODrive
-  logo: odrive.png
-  width: 180
-  link: https://odriverobotics.com
-
-- name: goBILDA
-  logo: gobilda.png
-  width: 165
-  link: https://www.gobilda.com
+- name: Back40 Engineering
+  logo: back40.png
+  width: 200
+  link: https://www.back40engineering.com
 
 - name: SendCutSend
   logo: sendcutsend.svg
-  width: 200
+  width: 215
   link: https://sendcutsend.com
+
+- name: goBILDA
+  logo: gobilda.png
+  width: 150
+  link: https://www.gobilda.com
+
+- name: ODrive
+  logo: odrive.png
+  width: 160
+  link: https://odriverobotics.com

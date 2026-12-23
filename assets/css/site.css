@@ -54,6 +54,8 @@ h2.small { margin-top: 40px; font-size: 20px; letter-spacing: 0; color: var(--di
 .gold:hover { background: #ffc42e; }
 .black { margin-top: 12px; background: #000; color: #fff; }
 .black:hover { background: #2b2b2b; }
+.packet { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
+.packet:hover { text-decoration-thickness: 3px; }
 
 .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding-top: 20px; }
 .top nav { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 36px); font-size: 17px; font-weight: 500; }
@@ -75,7 +77,9 @@ h2.small { margin-top: 40px; font-size: 20px; letter-spacing: 0; color: var(--di
 .join { padding-block: 104px; color: #000; background: var(--gold) url(../img/stripes.svg) center / cover; }
 .join p { font-weight: 500; }
 
-.logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); align-items: center; gap: 56px 48px; }
+.logos { display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; gap: 72px 48px; }
+.logos li:first-child { grid-column: 1 / -1; }
+.logos img { width: var(--width); }
 .logos a { display: inline-block; }
 .logos a:hover img { opacity: 0.7; }
 
@@ -99,8 +103,9 @@ footer a:hover { color: var(--gold); }
   .join { padding-block: 72px; }
   .block { padding-block: 64px; }
   .page, .split { padding-top: 32px; }
+  .logos { grid-template-columns: 1fr 1fr; gap: 48px 32px; }
+  .logos img { width: calc(var(--width) * 0.52); }
 }
 @media (max-width: 480px) {
   .people { grid-template-columns: 1fr; gap: 20px; }
-  .logos { grid-template-columns: 1fr 1fr; gap: 40px 32px; }
 }

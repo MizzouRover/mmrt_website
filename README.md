@@ -27,6 +27,7 @@ If a change doesn't show up, open the **Actions** tab. A red X means there's a t
 
 ## Everything else
 
+- The partnership packet is `assets/docs/mmrt-partnership-packet.pdf`. Replace that file and keep its name.
 - The spinning rover on Home is 36 pictures in `assets/img/spin`, one every 10 degrees. `assets/js/spin.js` turns it.
 - Pages: `index.html`, `team.html`, `partners.html`, `docs.html`
 - Header and footer: `_layouts/default.html`
