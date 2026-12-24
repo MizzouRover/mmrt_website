@@ -2,50 +2,75 @@
 # Files are in assets/img/photos. Pictures are cropped to 4:3, to 3:4 with "tall: true", or to 8:5 with "wide: true".
 - file: rover-bench.webp
   alt: The rover's suspension, wheels and chassis on a workbench
+- file: bbq-demo.webp
+  alt: A member showing a rover wheel to students at the new student barbecue
 - file: wiring.webp
   alt: Two members soldering and wiring electronics
 - file: first-rocker-bogie.webp
   alt: A member holding up the first assembled rocker-bogie
+- file: microscope.webp
+  alt: A member inspecting a circuit board with a USB microscope
 - file: cad.webp
   alt: CAD model of the rover with tiger stripe panels
   wide: true
 - file: power-board.webp
   alt: The rover's power distribution board being tested
   tall: true
+- file: motor-setup.webp
+  alt: A member setting up a motor from a laptop
 - file: test-sit.webp
   alt: A member sitting on the rover's rocker-bogie suspension
   tall: true
+- file: guest-speaker.webp
+  alt: Members watching a guest speaker on screen in a Mizzou auditorium
 - file: arm-subteam.webp
   alt: Arm subteam members working at a computer
 - file: working-session.webp
   alt: Members working around a table with laptops
+- file: wheel-print.webp
+  alt: A rover wheel inside a 3D printer
+  tall: true
 - file: mars.webp
   alt: Render of the rover on Mars
   tall: true
 - file: chassis.webp
   alt: The rover's aluminum chassis frame with rocker mounts
+- file: suspension-check.webp
+  alt: Members looking over a piece of the suspension
 - file: tablecloth.webp
   alt: Two members holding up the team's tablecloth
 - file: team-goofy.webp
   alt: The team posing on a staircase
   tall: true
+- file: pizza.webp
+  alt: Members eating pizza together
 - file: suspension.webp
   alt: Machined suspension parts next to a rover wheel
 - file: robot-room-teamwork.webp
   alt: Members working together in the robot room
+- file: gearbox.webp
+  alt: Hands tightening the arm's base gearbox
+  tall: true
 - file: simulation.webp
   alt: Two members with a simulated part on screen
+- file: cnc-mill.webp
+  alt: A CNC mill cutting a part
 - file: arm-motor.webp
   alt: The arm's base motor and gearbox
   tall: true
 - file: rocker-mount.webp
   alt: A machined aluminum rocker mount held in one hand
   tall: true
+- file: thumbs-up.webp
+  alt: Two members giving a thumbs up at a team meeting
 - file: cad-rear.webp
   alt: CAD model of the rover from the back
   wide: true
 - file: new-student-bbq.webp
   alt: Members at the team's table at the new student barbecue
+- file: wheel-motor.webp
+  alt: A member holding up a wheel with its motor attached
+  tall: true
 - file: rover-bench-side.webp
   alt: The rover's suspension on a workbench with the wheels off
 - file: circuit-board.webp
@@ -57,6 +82,9 @@
   alt: The rover's NVIDIA Jetson computer starting up
 - file: future-engineer-friday.webp
   alt: Four members behind the team's table at Future Engineer Friday
+  tall: true
+- file: programming.webp
+  alt: Two members programming at a workbench
   tall: true
 - file: team-meeting.webp
   alt: A team meeting in a classroom
