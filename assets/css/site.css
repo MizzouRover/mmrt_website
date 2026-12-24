@@ -97,8 +97,10 @@ a:hover > .magazine i:nth-child(3), .stack:has(.button:hover) + .packet .magazin
 
 @media (prefers-reduced-motion: reduce) { .magazine * { transition: none; } }
 
-.posters { position: relative; padding-bottom: 72px; }
-.poster { position: absolute; right: 24px; bottom: 0; width: 44%; transform: rotate(3deg); box-shadow: 0 16px 40px rgb(0 0 0 / 45%); }
+.posters { min-width: 0; }
+.posters div { position: relative; display: flex; justify-content: center; gap: 6%; margin-top: -8%; }
+.posters div img { width: 40%; box-shadow: 0 16px 40px rgb(0 0 0 / 45%); transform: rotate(-2deg); }
+.posters div img + img { transform: rotate(2deg); }
 
 .photos { display: grid; gap: 8px; margin-bottom: 8px; overflow: hidden; touch-action: pan-y; user-select: none; cursor: grab; }
 .photos:active { cursor: grabbing; }

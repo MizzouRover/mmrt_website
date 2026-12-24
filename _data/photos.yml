@@ -4,6 +4,9 @@
   alt: The rover's suspension, wheels and chassis on a workbench
 - file: bbq-demo.webp
   alt: A member showing a rover wheel to students at the new student barbecue
+- file: wireframe-gold.webp
+  alt: Gold wireframe of the rover
+  wide: true
 - file: wiring.webp
   alt: Two members soldering and wiring electronics
 - file: first-rocker-bogie.webp
@@ -21,6 +24,9 @@
 - file: test-sit.webp
   alt: A member sitting on the rover's rocker-bogie suspension
   tall: true
+- file: wireframe-blueprint.webp
+  alt: Blueprint-style exploded view of the rover
+  wide: true
 - file: guest-speaker.webp
   alt: Members watching a guest speaker on screen in a Mizzou auditorium
 - file: arm-subteam.webp
@@ -39,6 +45,9 @@
   alt: Members looking over a piece of the suspension
 - file: tablecloth.webp
   alt: Two members holding up the team's tablecloth
+- file: wireframe-fade.webp
+  alt: Exploded view of the rover fading from solid to wireframe
+  tall: true
 - file: team-goofy.webp
   alt: The team posing on a staircase
   tall: true
@@ -53,6 +62,9 @@
   tall: true
 - file: simulation.webp
   alt: Two members with a simulated part on screen
+- file: wireframe-wheel.webp
+  alt: Gold wireframe of a wheel and its motor taken apart
+  wide: true
 - file: cnc-mill.webp
   alt: A CNC mill cutting a part
 - file: arm-motor.webp
@@ -73,6 +85,9 @@
   tall: true
 - file: rover-bench-side.webp
   alt: The rover's suspension on a workbench with the wheels off
+- file: wireframe-ink.webp
+  alt: Black line drawing of the rover from the back
+  wide: true
 - file: circuit-board.webp
   alt: A circuit board printed with the team's logo
   tall: true

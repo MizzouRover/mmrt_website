@@ -10,7 +10,7 @@ The Mizzou Mars Rover Team website. It's plain HTML and CSS, hosted free on GitH
 
 | To change | Edit |
 | --- | --- |
-| Intro, meeting time, email, Instagram, donate link | `_data/site.yml` |
+| Intro, meeting time, new member meetings, email, Instagram, donate link | `_data/site.yml` |
 | People and roles | `_data/team.yml` |
 | Partners | `_data/partners.yml` |
 | Docs and code links | `_data/docs.yml` |
@@ -32,7 +32,7 @@ If a change doesn't show up, open the **Actions** tab. A red X means there's a t
 - The spinning rover on Home is 36 pictures in `assets/img/spin`, one every 10 degrees. `assets/js/spin.js` turns it.
 - The turning wheel on Docs is 72 pictures in `assets/img/wheel`, played by `assets/js/turn.js`.
 - The magazine covers are `assets/img/packet-cover.webp` and `assets/img/pdr-cover.webp`. Update them when those PDFs change.
-- The poster by "Join the team" is `assets/img/poster.webp`. Replace it each semester, and update its description in `index.html`.
+- The posters by "Join the team" are `assets/img/poster.webp` and `assets/img/poster-2.webp`. Replace them each semester, and update their descriptions in `index.html` and `new_members` in `_data/site.yml`.
 - Pages: `index.html`, `team.html`, `partners.html`, `docs.html`
 - Header and footer: `_layouts/default.html`
 - Colors, type and layout: `assets/css/site.css`
