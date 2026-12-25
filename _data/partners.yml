@@ -44,3 +44,8 @@
   logo: odrive.png
   width: 160
   link: https://odriverobotics.com
+
+- name: StepperOnline
+  logo: stepperonline.png
+  width: 200
+  link: https://www.omc-stepperonline.com
