@@ -1,0 +1,60 @@
+---
+layout: null
+---
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Drive the rover - {{ site.title }}</title>
+<meta name="description" content="Drive our Mars rover and work its arm in your browser.">
+<meta property="og:title" content="Drive our Mars rover">
+<meta property="og:description" content="Try the University Rover Challenge lander tasks with our rover and arm.">
+<meta property="og:image" content="{{ '/assets/img/share.png' | absolute_url }}">
+<link rel="icon" href="{{ '/assets/img/favicon.png' | relative_url }}">
+<style>
+:root{--ink:#f2f0ea;--dim:#b9b6ad;--bg:rgba(20,21,24,.82);--line:rgba(255,255,255,.14);--gold:#f1b82d;--bad:#ff7a66;--ok:#58d98b}
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#222;color:var(--ink);font:14px/1.35 "Segoe UI",system-ui,sans-serif}
+#view canvas{display:block;touch-action:none}.p{position:absolute;background:var(--bg);border-radius:6px;padding:10px 12px}
+#left{left:12px;top:12px;width:262px}#top{display:flex;justify-content:space-between;align-items:baseline}#clock{font:600 26px/1 "Segoe UI";font-variant-numeric:tabular-nums}#count{color:var(--dim)}
+#tasks{list-style:none;margin:8px 0 0;padding:0}#tasks li{padding:2px 0 2px 20px;position:relative}#tasks li:before{content:"";position:absolute;left:2px;top:7px;width:9px;height:9px;border:1.5px solid var(--dim);border-radius:2px}#tasks li.ok{color:var(--dim)}#tasks li.ok:before{background:var(--ok);border-color:var(--ok)}
+#gk{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);color:var(--dim)}#goal{color:var(--gold);font-weight:700;letter-spacing:.06em}#pen{color:var(--bad)}
+#bot{left:12px;bottom:12px;width:300px}.j{display:grid;grid-template-columns:104px 1fr 56px;gap:8px;align-items:center;height:20px;font-size:13px}.j i{height:4px;background:var(--line);border-radius:2px;position:relative}.j b{position:absolute;top:-4px;width:4px;height:12px;margin-left:-2px;background:var(--gold);border-radius:1px}.j b.lim{background:var(--bad)}.j em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.l u{display:block;height:4px;background:var(--ok);border-radius:2px;text-decoration:none}.l u.warn{background:var(--gold)}.l u.bad{background:var(--bad)}.l i:after{content:"";position:absolute;left:42.7%;top:-3px;width:1px;height:10px;background:var(--ink)}
+#ctl{right:12px;bottom:12px;width:300px}#modes{display:flex;gap:4px;margin-bottom:8px}button{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:4px;padding:5px 8px;cursor:pointer}#modes button{flex:1;white-space:nowrap}button.on,#go{background:var(--gold);color:#1a1a1a;border-color:var(--gold);font-weight:600}button:focus-visible{outline:2px solid var(--ink)}
+#keys div,.k div{display:flex;align-items:center;gap:4px;height:22px;font-size:13px}#keys span,.k span{margin-left:4px}kbd{font:600 11px/1 "Segoe UI";border:1px solid var(--dim);border-radius:3px;padding:3px 5px;min-width:20px;text-align:center}
+.s{display:grid;grid-template-columns:92px 1fr 52px;gap:8px;align-items:center;font-size:13px;height:22px}.s input{width:100%;accent-color:var(--gold)}.s em{font-style:normal;text-align:right}#sl{margin-top:8px;padding-top:6px;border-top:1px solid var(--line)}
+#mid{position:absolute;left:290px;right:290px;top:12px;text-align:center;pointer-events:none}#state,#msg{display:inline-block;padding:6px 12px;border-radius:5px;background:var(--bg);margin-bottom:6px}#state:empty,#msg:empty{display:none}#state.bad,#msg.bad{color:var(--bad)}#state.ok{color:var(--ok)}#state.warn{color:var(--gold)}#state.auto{background:#b3211b;color:#fff;font-weight:600}
+.pip{position:absolute;padding:0;border:0;border-radius:0;outline:1px solid rgba(255,255,255,.55);cursor:pointer}.pip:hover{outline:2px solid var(--gold)}.pip span{position:absolute;left:0;top:0;font-size:12px;background:var(--bg);padding:2px 7px;border-radius:0 0 4px 0}
+#help{position:absolute;inset:0;background:rgba(12,12,14,.72);display:grid;place-items:center;z-index:5}#help.off{display:none}#help>div{background:#1c1d21;border-radius:8px;padding:22px 26px;width:min(760px,94vw);max-height:94vh;overflow:auto}#help h1{font-size:22px;margin:0 0 4px}#help p{margin:4px 0 12px;color:var(--dim);max-width:68ch}.g{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px;margin-bottom:14px}.g h2{font-size:14px;margin:6px 0 2px;color:var(--gold)}#go{padding:9px 18px}
+#touch{display:none}.touch #left,.touch #bot,.touch #ctl,.touch .g{display:none}.touch #touch{display:flex;position:absolute;left:0;right:0;bottom:0;padding:10px 12px max(14px,env(safe-area-inset-bottom));justify-content:space-between;align-items:flex-end;gap:8px;pointer-events:none}
+#touch .pad{display:grid;grid-template-columns:repeat(3,52px);gap:6px;pointer-events:auto}#touch button{height:52px;padding:0;background:var(--bg);font-weight:600;touch-action:none;user-select:none;-webkit-user-select:none}#touch button.on{background:var(--gold);color:#1a1a1a}#touch .pad i{font:600 12px/1.1 "Segoe UI",system-ui;color:var(--ink);display:grid;place-items:center;text-align:center}
+.touch #mid{left:12px;right:12px;top:auto;bottom:210px}#tnote{display:none}.touch #tnote{display:block}#help a{color:var(--gold)}
+@media(max-height:720px){.j{height:17px}#keys div{height:19px}#tasks li{padding-top:0;padding-bottom:0}}
+</style></head><body>
+<div id="view"></div>
+<div class="p" id="left"><div id="top"><span id="clock">30:00</span><span id="count"></span></div><ul id="tasks"></ul><div id="gk">Launch key: <span id="goal"></span><div id="pen"></div></div></div>
+<div id="mid"><div id="state"></div><br><div id="msg"></div></div>
+<div class="p" id="bot"><div id="joints"></div>
+<div class="j l"><span>J1 load</span><i><u id="l0"></u></i><em id="lv0"></em></div><div class="j l"><span>J2 load</span><i><u id="l1"></u></i><em id="lv1"></em></div><div class="j" style="grid-template-columns:104px 1fr"><span>Rover tilt</span><em id="tilt" style="text-align:left"></em></div><div style="font-size:12px;color:var(--dim);margin-top:2px">White tick is the 67 N·m rating, full bar is the 157 peak</div></div>
+<div class="p" id="ctl"><div id="modes"><button>1 Joints</button><button>2 Rover</button><button>3 Claw</button></div><div id="keys"></div>
+<div class="k"><div><kbd>Space</kbd><kbd>X</kbd><span>close / open claw</span><span id="grip" style="margin-left:auto;color:var(--dim)"></span></div><div><kbd>Shift</kbd><span>slow and precise</span><kbd style="margin-left:auto">H</kbd><span>all controls</span></div></div>
+<div id="sl"><div class="s"><label for="lat">Radio delay</label><input id="lat" type="range" min="0" max="800" step="50" value="0"><em id="latv"></em></div><div class="s"><label for="spd">Arm speed</label><input id="spd" type="range" min="25" max="150" step="5" value="100"><em id="spdv"></em></div><div class="s"><label for="err">Aim error</label><input id="err" type="range" min="0" max="8" step=".5" value="1.5"><em id="errv"></em></div>
+<div class="s" style="grid-template-columns:1fr auto;margin-top:4px"><span id="cam"></span><button id="cambtn" style="padding:2px 8px">Camera (C)</button></div></div></div>
+<button class="pip" id="pip0" tabindex="-1"><span></span></button><button class="pip" id="pip1" tabindex="-1"><span></span></button><button class="pip" id="pip2" tabindex="-1"><span></span></button><button class="pip" id="pip3" tabindex="-1"><span></span></button>
+<div id="touch"><div class="pad"><i></i><button data-k="ArrowUp">↑</button><i></i><button data-k="ArrowLeft">←</button><i>Drive</i><button data-k="ArrowRight">→</button><button data-k="KeyV">Pose</button><button data-k="ArrowDown">↓</button><button data-k="Backspace">Reset</button></div>
+<div class="pad"><button data-k="KeyR">Up</button><button data-k="KeyW">Fwd</button><button data-k="KeyF">Down</button><button data-k="KeyA">Left</button><i>Claw</i><button data-k="KeyD">Right</button><button data-k="KeyX">Open</button><button data-k="KeyS">Back</button><button data-k="Space">Close</button></div></div>
+<div id="help"><div><h1>Drive our rover</h1><p>Our arm and rover CAD on a mock-up of the lander from the University Rover Challenge. Drive over the rocks to see the suspension work, then try the lander tasks. Click a camera picture to make it the main view. At the competition, the cameras are all you get.</p><p id="tnote">Left pad drives. Right pad moves the claw: tap Pose first to unfold the arm. Drag to look around. With a keyboard you also get wrist control, three control modes and autonomous typing.</p>
+<div class="g"><div class="k"><h2>Rover</h2><div><kbd>↑</kbd><kbd>↓</kbd><span>drive</span></div><div><kbd>←</kbd><kbd>→</kbd><span>turn</span></div><h2>Control mode</h2><div><kbd>1</kbd><span>Joints: each key pair is one motor</span></div><div><kbd>2</kbd><span>Rover axes: claw moves in straight lines</span></div><div><kbd>3</kbd><span>Claw axes: W pushes where the claw points</span></div><h2>Claw</h2><div><kbd>Space</kbd><span>hold to close</span></div><div><kbd>X</kbd><span>hold to open, lets go</span></div></div>
+<div class="k"><h2>Move the claw (modes 2 and 3)</h2><div><kbd>W</kbd><kbd>S</kbd><span>forward / back</span></div><div><kbd>A</kbd><kbd>D</kbd><span>left / right</span></div><div><kbd>R</kbd><kbd>F</kbd><span>up / down</span></div><div><kbd>I</kbd><kbd>K</kbd><span>tilt</span><kbd style="margin-left:10px">J</kbd><kbd>L</kbd><span>turn</span></div><div><kbd>Q</kbd><kbd>E</kbd><span>roll</span></div><h2>Shortcuts</h2><div><kbd>V</kbd><kbd>B</kbd><kbd>Z</kbd><span>go to ready / high / rest pose</span></div><div><kbd>T</kbd><span>autonomous typing</span><kbd style="margin-left:10px">C</kbd><span>camera</span></div><div><kbd>Shift</kbd><span>slow</span><kbd style="margin-left:10px">Backspace</kbd><span>restart</span></div></div></div>
+<p style="font-size:12px">Joint speeds and the lander are our estimates. The mast and cameras are stand-ins.</p><button id="go" disabled>Loading</button> <a href="{{ '/' | relative_url }}" style="margin-left:14px">Back to the team website</a></div></div>
+<script type="importmap">{"imports":{"three":"{{ '/assets/sim/three.module.min.js' | relative_url }}"}}</script>
+<script src="{{ '/assets/sim/kin.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script type="module">
+const go = document.getElementById('go'), v = '?v={{ site.time | date: "%s" }}';
+try {
+  const r = await fetch("{{ '/assets/sim/arm.bin.gz' | relative_url }}" + v); if (!r.ok) throw Error('Could not load the rover');
+  const total = 2289154, reader = r.body.getReader(), parts = []; let got = 0;
+  for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; go.textContent = 'Loading ' + Math.min(99, Math.round(got / total * 100)) + '%'; }
+  const raw = new Uint8Array(await new Blob(parts).arrayBuffer());
+  window.BIN = raw[0] == 31 && raw[1] == 139 ? await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : raw.buffer;
+  await import("{{ '/assets/sim/sim.js' | relative_url }}" + v); go.disabled = false; go.textContent = 'Start';
+} catch (e) { console.error(e); go.textContent = 'This browser can\'t run the demo'; }
+</script>
+</body></html>
