@@ -9,13 +9,25 @@ layout: default
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle class="dot" cx="17.4" cy="6.6" r="1.2"/></svg>
       <span>@{{ site.data.site.instagram }}</span>
     </a>
-    <a class="button" href="{{ '/drive.html' | relative_url }}">Drive the rover</a>
+    <a class="button gold big" href="{{ '/drive.html' | relative_url }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>Drive the rover</a>
   </div>
   <div class="spin" role="slider" tabindex="0" aria-label="Turn the rover" aria-valuemin="0" aria-valuemax="350" aria-valuenow="0">
     <img src="{{ '/assets/img/spin/00.webp' | relative_url }}" width="1400" height="1082" alt="Line drawing of the MMRT rover and its arm" draggable="false">
     <svg viewBox="0 0 64 24" aria-hidden="true"><path d="M4 8c6 12 50 12 56 0M4 18V8h10M60 18V8H50"/></svg>
   </div>
 </section>
+
+<a class="drive" href="{{ '/drive.html' | relative_url }}">
+  <div class="wrap feature">
+    <video src="{{ '/assets/img/drive.mp4' | relative_url }}" poster="{{ '/assets/img/drive.webp' | relative_url }}" width="960" height="540" autoplay muted loop playsinline aria-label="The rover driving and working a mock lander in our browser game"></video>
+    <div class="stack">
+      <h2>Take the controls</h2>
+      <p>Drive our rover and use its arm on ten University Rover Challenge tasks, right in your browser.</p>
+      <p class="beat">Time to beat: <strong>{{ site.data.leaderboard.first.time }}</strong></p>
+      <span class="button gold big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>Play now</span>
+    </div>
+  </div>
+</a>
 
 <section class="photos">
   {% for row in (0..1) %}
@@ -51,5 +63,6 @@ layout: default
   {% include partners.html %}
 </section>
 
+<script>if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelector(".drive video").removeAttribute("autoplay");</script>
 <script src="{{ '/assets/js/spin.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <script src="{{ '/assets/js/reel.js' | relative_url }}?v={{ site.time | date: '%s' }}" type="module"></script>

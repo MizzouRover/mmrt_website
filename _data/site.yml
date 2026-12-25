@@ -8,4 +8,6 @@ new_members: Interested in joining for spring 2027? Come to either new member me
 email: rover@missouri.edu
 instagram: mizzourover
 github: https://github.com/MizzouRover
+# Web address that collects game starts and times. Leave empty to turn that off.
+game_data:
 donate: https://www.zeffy.com/en-US/donation-form/donate-to-mizzou-mars-rover-team

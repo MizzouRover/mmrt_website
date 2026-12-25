@@ -77,6 +77,15 @@ h2.small { margin-top: 40px; font-size: 20px; letter-spacing: 0; color: var(--di
 .instagram svg { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 1.9; }
 .instagram .dot { fill: currentColor; stroke: none; }
 
+.big { height: 60px; gap: 12px; padding-inline: 28px; font-size: 21px; }
+.big svg { width: 20px; height: 20px; fill: currentColor; }
+.drive { display: block; padding-block: 24px 96px; }
+.drive .feature { grid-template-columns: 3fr 2fr; }
+.drive video { display: block; width: 100%; height: auto; border-radius: 8px; }
+.drive:hover .gold { background: #ffc42e; }
+.beat { font-size: 26px; }
+.beat strong { color: var(--gold); }
+
 .join { padding-block: 104px; color: #000; background: var(--gold) url(../img/stripes.svg) center / cover; }
 .join p { font-weight: 500; }
 .feature { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px clamp(40px, 6vw, 96px); }
@@ -143,6 +152,8 @@ footer a:hover { color: var(--gold); }
 @media (max-width: 800px) {
   .hero, .split, .feature { grid-template-columns: minmax(0, 1fr); }
   .hero { padding-bottom: 56px; }
+  .drive { padding-bottom: 64px; }
+  .drive .feature { grid-template-columns: minmax(0, 1fr); }
   .join { padding-block: 72px; }
   .block { padding-block: 64px; }
   .page, .split { padding-top: 32px; }
@@ -154,7 +165,7 @@ footer a:hover { color: var(--gold); }
 @media (max-width: 480px) {
   .magazine { --width: 84px; padding-inline: 8px; }
   .magazine.large { --width: 260px; }
-  .top nav { gap: 13px; }
-  .top nav .button { padding-inline: 14px; }
+  .top nav { width: 100%; justify-content: space-between; gap: 6px; font-size: 15px; }
+  .top nav .button { padding-inline: 10px; font-size: 15px; }
   .people { grid-template-columns: 1fr; gap: 20px; }
 }

@@ -1,0 +1,6 @@
+# Best times in the rover game (Drive page), fastest first. Keep the quotes around the time.
+# Home shows the first one as the time to beat.
+
+- name: Claude (scripted)
+  time: "4:30"
+  mode: Normal
