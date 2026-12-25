@@ -8,9 +8,7 @@ title: Drive the rover
     <p class="lead">Take our rover and its arm through ten University Rover Challenge tasks. Finish all ten and you can put your name on the leaderboard.</p>
     <a class="button gold big" href="{{ '/play.html' | relative_url }}">Play the game</a>
   </div>
-  <div class="arm" role="img" aria-label="Line drawing of our robotic arm moving through its poses">
-    <img src="{{ '/assets/img/arm.webp' | relative_url }}" width="960" height="840" alt="" draggable="false">
-  </div>
+  <img class="turn" data-frames="72" src="{{ '/assets/img/arm/00.webp' | relative_url }}" width="960" height="800" alt="Line drawing of our robotic arm, turning">
 </section>
 
 <section class="wrap split scores">
@@ -35,8 +33,6 @@ title: Drive the rover
   </div>
 </section>
 
-<script type="importmap">{"imports":{"three":"{{ '/assets/sim/three.module.min.js' | relative_url }}"}}</script>
 <script>window.BOARD = {{ site.data.leaderboard | jsonify }}; window.GAME_DATA = {{ site.data.site.game_data | jsonify }};</script>
 <script type="module" src="{{ '/assets/js/scores.js' | relative_url }}"></script>
-<script src="{{ '/assets/sim/kin.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script type="module" src="{{ '/assets/js/arm.js' | relative_url }}" data-mesh="{{ '/assets/sim/arm.bin.gz' | relative_url }}?v={{ site.time | date: '%s' }}" id="armjs"></script>
+<script src="{{ '/assets/js/turn.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

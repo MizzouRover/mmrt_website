@@ -85,10 +85,6 @@ h2.small { margin-top: 40px; font-size: 20px; letter-spacing: 0; color: var(--di
 .beat { font-size: 26px; }
 .beat strong { color: var(--gold); }
 
-.arm { position: relative; aspect-ratio: 8 / 7; cursor: grab; touch-action: pan-y; }
-.arm:active { cursor: grabbing; }
-.arm img, .arm canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.arm .live + img { display: none; }
 .split.scores { align-items: start; padding-top: 0; }
 .scores table { width: 100%; margin-block: 24px 16px; border-collapse: collapse; }
 .scores td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); }
