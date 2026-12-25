@@ -1,0 +1,38 @@
+---
+layout: default
+title: Donate
+---
+<section class="wrap split">
+  <div class="stack">
+    <h1>Help us build a Mars rover</h1>
+    <p class="lead">{{ site.data.site.intro }} Anyone can join, with no cuts and no fees, so we rely on donors and partners to pay for parts, tools and travel.</p>
+    <a class="button" href="{{ '/assets/docs/mmrt-partnership-packet.pdf' | relative_url }}">Read the partnership packet</a>
+    <a class="link" href="#give">Skip to donating</a>
+  </div>
+  <a class="packet" href="{{ '/assets/docs/mmrt-partnership-packet.pdf' | relative_url }}" tabindex="-1" aria-hidden="true">{% include magazine.html cover="/assets/img/packet-cover.webp" size="large" %}</a>
+</section>
+
+<section class="wrap block page">
+  <h2>What your donation could buy</h2>
+  <ul class="gifts">
+  {%- for g in site.data.gifts %}
+    <li><img src="{{ '/assets/img/gifts/' | append: g.file | relative_url }}" width="800" height="583" alt="{{ g.alt | escape }}" loading="lazy"><strong>{{ g.amount }}</strong> {{ g.buys }}</li>
+  {%- endfor %}
+  </ul>
+</section>
+
+<section class="join" id="give">
+  <div class="wrap feature even">
+    <div class="stack">
+      <h2>Donate online</h2>
+      <p>Donations go through the Columbia Educational Robotics Foundation, a 501(c)(3) nonprofit, using a site called Zeffy. Zeffy suggests a tip for itself at checkout. You can change it to $0.</p>
+      <a class="button black" href="{{ site.data.site.donate }}">Donate on Zeffy</a>
+      <a class="link" href="{{ '/assets/docs/mmrt-partnership-packet.pdf' | relative_url }}#page=7">Donate by check instead</a>
+    </div>
+    <div class="stack">
+      <h2>Partner with us</h2>
+      <p>Companies can contribute funding, components or machining. Email us and we'll work out the details with you.</p>
+      <a class="button black" href="mailto:{{ site.data.site.email }}?subject=Partnering%20with%20MMRT">Email us</a>
+    </div>
+  </div>
+</section>

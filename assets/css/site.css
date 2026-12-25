@@ -79,6 +79,7 @@ h2.small { margin-top: 40px; font-size: 20px; letter-spacing: 0; color: var(--di
 .join { padding-block: 104px; color: #000; background: var(--gold) url(../img/stripes.svg) center / cover; }
 .join p { font-weight: 500; }
 .feature { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px clamp(40px, 6vw, 96px); }
+.feature.even { align-items: start; }
 /* A magazine: back cover, two inside pages, then the picture as the front cover. It opens a little on hover. */
 .packet { justify-self: center; }
 .magazine { --width: 104px; display: block; padding: 10px 16px; perspective: 1600px; }
@@ -117,6 +118,12 @@ a:hover > .magazine i:nth-child(3), .stack:has(.button:hover) + .packet .magazin
 .logos a { display: inline-block; }
 .logos a:hover img { opacity: 0.7; }
 
+.after { margin-top: 72px; }
+
+.gifts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 32px; }
+.gifts img { width: 100%; border-radius: 8px; }
+.gifts strong { display: block; margin-top: 16px; font-size: 30px; line-height: 1.2; color: var(--gold); }
+
 .split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 48px clamp(40px, 6vw, 96px); padding-block: 56px 96px; }
 .team { width: 100%; max-height: 720px; object-fit: cover; }
 .people { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; margin-top: 48px; }
@@ -140,6 +147,7 @@ footer a:hover { color: var(--gold); }
   .page, .split { padding-top: 32px; }
   .logos { grid-template-columns: 1fr 1fr; gap: 48px 32px; }
   .logos img { width: calc(var(--width) * 0.52); }
+  .gifts { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
 }
 @media (max-width: 480px) {
   .magazine { --width: 84px; padding-inline: 8px; }

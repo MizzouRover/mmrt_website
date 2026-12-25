@@ -14,6 +14,7 @@ The Mizzou Mars Rover Team website. It's plain HTML and CSS, hosted free on GitH
 | People and roles | `_data/team.yml` |
 | Partners | `_data/partners.yml` |
 | Docs and code links | `_data/docs.yml` |
+| Examples of what a donation buys | `_data/gifts.yml` |
 
 To add a picture or PDF, open its folder in `assets`, then click **Add file > Upload files**.
 
@@ -33,7 +34,7 @@ If a change doesn't show up, open the **Actions** tab. A red X means there's a t
 - The turning wheel on Docs is 72 pictures in `assets/img/wheel`, played by `assets/js/turn.js`.
 - The magazine covers are `assets/img/packet-cover.webp` and `assets/img/pdr-cover.webp`. Update them when those PDFs change.
 - The posters by "Join the team" are `assets/img/poster.webp` and `assets/img/poster-2.webp`. Replace them each semester, and update their descriptions in `index.html` and `new_members` in `_data/site.yml`.
-- Pages: `index.html`, `team.html`, `partners.html`, `docs.html`
+- Pages: `index.html`, `team.html`, `partners.html`, `docs.html`, `donate.html`
 - Header and footer: `_layouts/default.html`
 - Colors, type and layout: `assets/css/site.css`
 

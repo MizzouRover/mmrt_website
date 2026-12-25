@@ -1,0 +1,32 @@
+# Examples on the Donate page of what a donation buys, smallest first.
+# Files are in assets/img/gifts, 800x583 pixels.
+
+- amount: $25
+  buys: Solder and connectors for the rover's wiring
+  file: wiring.webp
+  alt: Members soldering beside boxes of connectors
+
+- amount: $50
+  buys: A USB microscope for inspecting circuit boards
+  file: microscope.webp
+  alt: A member inspecting a circuit board with a USB microscope
+
+- amount: $100
+  buys: Rolls of 3D printer filament for wheels and prototypes
+  file: filament.webp
+  alt: A rover wheel being 3D printed
+
+- amount: $150
+  buys: Aluminum stock for the chassis
+  file: chassis.webp
+  alt: The rover's aluminum chassis frame
+
+- amount: $200
+  buys: Nuts, bolts and screws that hold the rover together
+  file: hardware.webp
+  alt: Hands tightening the arm's base gearbox
+
+- amount: $300
+  buys: A motor and controller for one wheel
+  file: motor.webp
+  alt: A drive motor with its controller

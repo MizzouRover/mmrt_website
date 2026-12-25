@@ -22,7 +22,7 @@
     {%- if name == "Home" %}{% assign link = "/" %}{% else %}{% assign link = name | downcase | prepend: "/" | append: ".html" %}{% endif %}
     <a href="{{ link | relative_url }}"{% if page.url == link %} aria-current="page"{% endif %}>{{ name }}</a>
     {%- endfor %}
-    <a class="button gold" href="{{ site.data.site.donate }}">Donate</a>
+    <a class="button gold" href="{{ '/donate.html' | relative_url }}"{% if page.url == "/donate.html" %} aria-current="page"{% endif %}>Donate</a>
   </nav>
 </header>
 <main>
