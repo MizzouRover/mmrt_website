@@ -25,6 +25,11 @@
   width: 200
   link: https://www.back40engineering.com
 
+- name: ODrive
+  logo: odrive.png
+  width: 200
+  link: https://odriverobotics.com
+
 - name: Columbia Educational Robotics Foundation
   logo: cerf.png
   width: 190
@@ -39,11 +44,6 @@
   logo: gobilda.png
   width: 150
   link: https://www.gobilda.com
-
-- name: ODrive
-  logo: odrive.png
-  width: 160
-  link: https://odriverobotics.com
 
 - name: StepperOnline
   logo: stepperonline.png
