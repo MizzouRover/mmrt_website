@@ -391,7 +391,8 @@ const RT = [0, 1, 2, 3].map(() => new THREE.WebGLRenderTarget(4, 4, { samples: 4
 const pips = [0, 1, 2, 3].map(n => { const e = $('pip' + n); e.onclick = () => { CAM.main = e.cam; hud(); }; return e; }); let fr = 0;
 function layout() {                                                // a row between the two bottom panels, or 2 x 2 above the controls on narrow windows
   const W = innerWidth, H = innerHeight, th = document.body.classList.contains('touch'), lw = th ? 176 : $('bot').offsetWidth, rw = th ? 176 : $('ctl').offsetWidth, ch = th ? 190 : $('ctl').offsetHeight, room = W - 48 - lw - rw, g = 8; let pw, ph, at; if (room >= 620) { pw = Math.floor(Math.min(330, (room - 3 * g) / 4)); ph = Math.round(pw * .7); const x0 = 24 + lw + (room - 4 * pw - 3 * g) / 2; at = n => [x0 + n * (pw + g), H - ph - 12]; CAM.lift = ph * .5; }
-  else { ph = Math.max(60, Math.min(110, (H - ch - 44) / 2)); pw = Math.round(ph / .7); at = n => [W - 12 - (2 - n % 2) * pw - (1 - n % 2) * g, 12 + (n >> 1) * (ph + g)]; CAM.lift = 0; }
+  else { const y0 = th && W >= 560 ? 12 : 74; ph = Math.max(60, Math.min(110, (H - ch - 32 - y0) / 2)); pw = Math.round(ph / .7);   // below the team logo unless the logo is on the other side
+    at = n => [W - 12 - (2 - n % 2) * pw - (1 - n % 2) * g, y0 + (n >> 1) * (ph + g)]; CAM.lift = 0; }
   return pips.map((e, n) => { const [x, y] = at(n).map(Math.round), k = `left:${x}px;top:${y}px;width:${pw}px;height:${ph}px`; if (e.k != k) { e.k = k; e.style.cssText = k; } return [x, y, pw, ph]; });
 }
 function render() {
