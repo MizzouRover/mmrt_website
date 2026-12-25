@@ -38,6 +38,7 @@ h2.small { margin-top: 40px; font-size: 20px; letter-spacing: 0; color: var(--di
 .block { padding-block: 96px; }
 .block > ul { margin-top: 48px; }
 .page { padding-top: 56px; }
+.page .lead { margin-top: 24px; text-wrap: balance; }
 
 .button {
   display: inline-flex;
