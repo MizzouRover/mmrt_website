@@ -25,6 +25,11 @@
   width: 200
   link: https://www.back40engineering.com
 
+- name: Columbia Educational Robotics Foundation
+  logo: cerf.png
+  width: 190
+  link: https://columbiarobotics.org
+
 - name: SendCutSend
   logo: sendcutsend.svg
   width: 215

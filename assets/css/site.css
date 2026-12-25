@@ -111,9 +111,9 @@ a:hover > .magazine i:nth-child(3), .stack:has(.button:hover) + .packet .magazin
 .photos .tall { aspect-ratio: 3 / 4; }
 .photos .wide { aspect-ratio: 8 / 5; }
 
-.logos { display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; gap: 72px 48px; }
-.logos li:first-child { grid-column: 1 / -1; }
-.logos li { display: flex; justify-content: center; }
+.logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 72px 48px; }
+.logos li { display: flex; justify-content: center; width: calc((100% - 96px) / 3); }
+.logos li:first-child { width: 100%; }
 .center { text-align: center; }
 .logos img { width: var(--width); }
 .logos a { display: inline-block; }
@@ -146,7 +146,8 @@ footer a:hover { color: var(--gold); }
   .join { padding-block: 72px; }
   .block { padding-block: 64px; }
   .page, .split { padding-top: 32px; }
-  .logos { grid-template-columns: 1fr 1fr; gap: 48px 32px; }
+  .logos { gap: 48px 32px; }
+  .logos li { width: calc((100% - 32px) / 2); }
   .logos img { width: calc(var(--width) * 0.52); }
   .gifts { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
 }
