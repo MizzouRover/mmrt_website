@@ -1,6 +1,7 @@
 # Best times in the rover game (Drive page), fastest first. Keep the quotes around the time.
 # Home shows the first one as the time to beat.
 
-- name: Claude (scripted)
-  time: "4:23"
+# A target to beat: Claude's scripted run (4:23) plus 3 minutes.
+- name: Claude (par)
+  time: "7:23"
   mode: Normal

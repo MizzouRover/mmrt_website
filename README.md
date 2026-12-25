@@ -32,7 +32,7 @@ If a change doesn't show up, open the **Actions** tab. A red X means there's a t
 - The partnership packet is `assets/docs/mmrt-partnership-packet.pdf`. Replace that file and keep its name.
 - Photos are in `assets/img/photos`, saved as WebP. The moving photos on the home page are listed in `_data/photos.yml`. Add, remove or reorder lines there. To swap any other photo, keep its name and shape.
 - The spinning rover on Home is 36 pictures in `assets/img/spin`, one every 10 degrees. `assets/js/spin.js` turns it.
-- "Drive the rover" is `drive.html` plus the files in `assets/sim`. They are generated from the arm and rover CAD, so don't edit them by hand. To remove the game, delete them, the two links in `index.html` and "Drive" in `_layouts/default.html`. The clip on Home is `assets/img/drive.mp4`.
+- "Drive" is `drive.html`: the moving arm drawing (`assets/js/arm.js`), the leaderboard and the play counts (`assets/js/scores.js`). The game itself is `play.html` plus the files in `assets/sim`. Those are generated from the arm and rover CAD, so don't edit them by hand. To remove the game, delete all of these, the links in `index.html` and "Drive" in `_layouts/default.html`. The clip on Home is `assets/img/drive.mp4`.
 - The turning wheel on Docs is 72 pictures in `assets/img/wheel`, played by `assets/js/turn.js`.
 - The magazine covers are `assets/img/packet-cover.webp` and `assets/img/pdr-cover.webp`. Update them when those PDFs change.
 - The posters by "Join the team" are `assets/img/poster.webp` and `assets/img/poster-2.webp`. Replace them each semester, and update their descriptions in `index.html` and `new_members` in `_data/site.yml`.

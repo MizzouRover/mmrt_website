@@ -1,91 +1,42 @@
 ---
-layout: null
+layout: default
+title: Drive the rover
 ---
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Drive the rover - {{ site.title }}</title>
-<meta name="description" content="Drive our Mars rover and work its arm in your browser.">
-<meta property="og:title" content="Drive our Mars rover">
-<meta property="og:description" content="Try the University Rover Challenge lander tasks with our rover and arm.">
-<meta property="og:image" content="{{ '/assets/img/share.png' | absolute_url }}">
-<link rel="icon" href="{{ '/assets/img/favicon.png' | relative_url }}">
-<style>
-:root{--ink:#f2f0ea;--dim:#b9b6ad;--bg:rgba(20,21,24,.82);--line:rgba(255,255,255,.14);--gold:#f1b82d;--bad:#ff7a66;--ok:#58d98b}
-*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#222;color:var(--ink);font:14px/1.35 "Segoe UI",system-ui,sans-serif}
-#view canvas{display:block;touch-action:none}.p{position:absolute;background:var(--bg);border-radius:6px;padding:10px 12px}
-#left{left:12px;top:12px;width:262px}#top{display:flex;justify-content:space-between;align-items:baseline}#clock{font:600 26px/1 "Segoe UI";font-variant-numeric:tabular-nums}#count{color:var(--dim)}
-#tasks{list-style:none;margin:8px 0 0;padding:0}#tasks li{padding:2px 0 2px 20px;position:relative}#tasks li:before{content:"";position:absolute;left:2px;top:7px;width:9px;height:9px;border:1.5px solid var(--dim);border-radius:2px}#tasks li.ok{color:var(--dim)}#tasks li.ok:before{background:var(--ok);border-color:var(--ok)}
-#gk{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);color:var(--dim)}#goal{color:var(--gold);font-weight:700;letter-spacing:.06em}#pen{color:var(--bad)}
-#bot{left:12px;bottom:12px;width:300px}.j{display:grid;grid-template-columns:104px 1fr 56px;gap:8px;align-items:center;height:20px;font-size:13px}.j i{height:4px;background:var(--line);border-radius:2px;position:relative}.j b{position:absolute;top:-4px;width:4px;height:12px;margin-left:-2px;background:var(--gold);border-radius:1px}.j b.lim{background:var(--bad)}.j em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
-.l u{display:block;height:4px;background:var(--ok);border-radius:2px;text-decoration:none}.l u.warn{background:var(--gold)}.l u.bad{background:var(--bad)}.l i:after{content:"";position:absolute;left:42.7%;top:-3px;width:1px;height:10px;background:var(--ink)}
-#ctl{right:12px;bottom:12px;width:300px}#modes{display:flex;gap:4px;margin-bottom:8px}button{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:4px;padding:5px 8px;cursor:pointer}#modes button{flex:1;white-space:nowrap}button.on,#go{background:var(--gold);color:#1a1a1a;border-color:var(--gold);font-weight:600}button:focus-visible{outline:2px solid var(--ink)}
-#keys div,.k div{display:flex;align-items:center;gap:4px;height:22px;font-size:13px}#keys span,.k span{margin-left:4px}kbd{font:600 11px/1 "Segoe UI";border:1px solid var(--dim);border-radius:3px;padding:3px 5px;min-width:20px;text-align:center}
-.s{display:grid;grid-template-columns:92px 1fr 52px;gap:8px;align-items:center;font-size:13px;height:22px}.s input{width:100%;accent-color:var(--gold)}.s em{font-style:normal;text-align:right}#sl{margin-top:8px;padding-top:6px;border-top:1px solid var(--line)}
-#mid{position:absolute;left:290px;right:290px;top:12px;text-align:center;pointer-events:none}#state,#msg{display:inline-block;padding:6px 12px;border-radius:5px;background:var(--bg);margin-bottom:6px}#state:empty,#msg:empty{display:none}#state.bad,#msg.bad{color:var(--bad)}#state.ok{color:var(--ok)}#state.warn{color:var(--gold)}#state.auto{background:#b3211b;color:#fff;font-weight:600}
-.pip{position:absolute;padding:0;border:0;border-radius:0;outline:1px solid rgba(255,255,255,.55);cursor:pointer}.pip:hover{outline:2px solid var(--gold)}.pip span{position:absolute;left:0;top:0;font-size:12px;background:var(--bg);padding:2px 7px;border-radius:0 0 4px 0}
-#help{position:absolute;inset:0;background:rgba(12,12,14,.72);display:grid;place-items:center;z-index:5}#help.off{display:none}#help>div{background:#1c1d21;border-radius:8px;padding:22px 26px;width:min(1060px,94vw);max-height:94vh;overflow:auto}#help h1{font-size:22px;margin:0 0 4px}#help p{margin:4px 0 12px;color:var(--dim);max-width:68ch}.g{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px;margin-bottom:14px}.g h2{font-size:14px;margin:6px 0 2px;color:var(--gold)}#go,#hard{padding:9px 18px}#hard{margin-left:6px}button:disabled{opacity:.5;cursor:default}.pip.sel{outline:2px solid var(--gold)}
-#touch{display:none}.touch #left,.touch #bot,.touch #ctl,.touch .g{display:none}.touch #touch{display:flex;position:absolute;left:0;right:0;bottom:0;padding:10px 12px max(14px,env(safe-area-inset-bottom));justify-content:space-between;align-items:flex-end;gap:8px;pointer-events:none}
-#touch .pad{display:grid;grid-template-columns:repeat(3,52px);gap:6px;pointer-events:auto}#touch button{height:52px;padding:0;background:var(--bg);font-weight:600;touch-action:none;user-select:none;-webkit-user-select:none}#touch button.on{background:var(--gold);color:#1a1a1a}#touch .pad i{font:600 12px/1.1 "Segoe UI",system-ui;color:var(--ink);display:grid;place-items:center;text-align:center}
-.touch #mid{left:12px;right:12px;top:auto;bottom:210px}#tnote{display:none}.touch #tnote{display:block}#help a{color:var(--gold)}
-#home{position:absolute;right:16px;top:12px;opacity:.85}#home img{display:block;height:76px;width:auto;filter:drop-shadow(0 0 2px rgba(0,0,0,.8)) drop-shadow(0 0 5px rgba(0,0,0,.45))}#home:hover,#home:focus-visible{opacity:1}#home:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-.touch #home{right:auto;left:12px}.touch #home img{height:56px}@media(min-width:1240px){#home{z-index:6}}
-#play{margin:0 0 16px}#cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px}#tabs{display:flex;gap:4px;margin:0 0 10px}#tabs button{padding:5px 14px}#cols h2{font-size:14px;margin:6px 0 6px;color:var(--gold)}#board{width:100%;border-collapse:collapse;font-size:14px}#board td{padding:6px 6px 6px 0;border-bottom:1px solid var(--line)}#board td:first-child{color:var(--dim);width:24px}#board td:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}#board .me{color:var(--gold)}
-#tabt{height:310px;overflow:auto;font-size:14px;padding-right:8px}#tabt dt{font-weight:600;margin-top:9px}#tabt dd{margin:1px 0 0;color:#d3d0c8}
-#first{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;display:flex;align-items:center;gap:16px;padding:14px 24px 14px 16px;border:0;border-radius:10px;background:var(--gold);color:#111;text-align:left;box-shadow:0 8px 30px rgba(0,0,0,.45);animation:nudge 1.1s ease-in-out infinite alternate}#first kbd{font-size:34px;line-height:1;padding:12px 18px;color:#fff;background:#111;border-color:#111;border-radius:8px}#first b{display:block;font-size:22px;line-height:1.2}#first small{font-size:14px}.touch #first kbd{display:none}.touch #first{padding-left:24px}@keyframes nudge{to{transform:translate(-50%,-50%) scale(1.06)}}@media(prefers-reduced-motion:reduce){#first{animation:none}}
-#fin,#flip{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);background:#1c1d21;border-radius:8px;padding:18px 22px;z-index:4;width:min(400px,92vw)}#fin h2,#flip h2{margin:0 0 4px;font-size:22px}#fin p,#flip p{color:var(--dim);margin:0 0 12px}#finf{display:flex;gap:6px;margin-bottom:8px}#name{flex:1;min-width:0;font:inherit;color:var(--ink);background:#111;border:1px solid var(--line);border-radius:4px;padding:7px 9px}
-@media(max-width:860px){#cols{grid-template-columns:minmax(0,1fr);gap:8px}#tabt{height:auto;max-height:240px}}.touch #tabs button:first-child{display:none}
-@media(max-height:720px){.j{height:17px}#keys div{height:19px}#tasks li{padding-top:0;padding-bottom:0}}
-</style></head><body>
-<div id="view"></div>
-<a id="home" href="{{ '/' | relative_url }}" aria-label="Mizzou Mars Rover Team home page" draggable="false"><img src="{{ '/assets/img/lockup-white.png' | relative_url }}" width="640" height="244" alt="" draggable="false"></a>
-<div class="p" id="left"><div id="top"><span id="clock">30:00</span><span id="count"></span></div><div id="tag" style="display:none;color:var(--gold);font-weight:600">Hard mode</div><ul id="tasks"></ul><div id="gk">Launch key: <span id="goal"></span><div id="pen"></div></div></div>
-<div id="mid"><div id="state"></div><br><div id="msg"></div></div>
-<div class="p" id="bot"><div id="joints"></div>
-<div class="j l"><span>J1 load</span><i><u id="l0"></u></i><em id="lv0"></em></div><div class="j l"><span>J2 load</span><i><u id="l1"></u></i><em id="lv1"></em></div><div class="j" style="grid-template-columns:104px 1fr"><span>Rover tilt</span><em id="tilt" style="text-align:left"></em></div><div style="font-size:12px;color:var(--dim);margin-top:2px">White tick is the 67 N·m rating, full bar is the 157 peak</div></div>
-<div class="p" id="ctl"><div id="modes"><button>1 Joints</button><button>2 Rover</button><button>3 Claw</button></div><div id="keys"></div>
-<div class="k"><div><kbd>Space</kbd><kbd>X</kbd><span>close / open claw</span><span id="grip" style="margin-left:auto;color:var(--dim)"></span></div><div><kbd>Shift</kbd><span>slow and precise</span><kbd style="margin-left:auto">H</kbd><span>all controls</span></div></div>
-<div id="sl"><div class="s"><label for="lat">Radio delay</label><input id="lat" type="range" min="0" max="800" step="50" value="0"><em id="latv"></em></div><div class="s"><label for="spd">Arm speed</label><input id="spd" type="range" min="25" max="150" step="5" value="100"><em id="spdv"></em></div><div class="s"><label for="err">Aim error</label><input id="err" type="range" min="0" max="8" step=".5" value="1.5"><em id="errv"></em></div>
-<div class="s" style="grid-template-columns:1fr auto;margin-top:4px"><span id="cam"></span><button id="cambtn" style="padding:2px 8px">Camera (C)</button></div></div></div>
-<button class="pip" id="pip0" tabindex="-1"><span></span></button><button class="pip" id="pip1" tabindex="-1"><span></span></button><button class="pip" id="pip2" tabindex="-1"><span></span></button><button class="pip" id="pip3" tabindex="-1"><span></span></button>
-<div id="fin" style="display:none"><h2 id="fint"></h2><p id="finn"></p><form id="finf"><input id="name" maxlength="16" placeholder="Your name" aria-label="Your name" autocomplete="off"><button class="on">Save</button></form><button id="finx">Keep driving</button></div>
-<button id="first" style="display:none"><kbd>V</kbd><span><b>Unfold the arm first</b><small>Press V, or click here</small></span></button>
-<div id="flip" style="display:none"><h2>The rover flipped</h2><p>At URC, someone would have to walk out and set it back on its wheels.</p><button id="flipb" class="on">Set it upright (+30 s)</button> <kbd>U</kbd></div>
-<div id="touch"><div class="pad"><i></i><button data-k="ArrowUp">↑</button><i></i><button data-k="ArrowLeft">←</button><i>Drive</i><button data-k="ArrowRight">→</button><button data-k="KeyV">Pose</button><button data-k="ArrowDown">↓</button><button data-k="Backspace">Reset</button></div>
-<div class="pad"><button data-k="KeyR">Up</button><button data-k="KeyW">Fwd</button><button data-k="KeyF">Down</button><button data-k="KeyA">Left</button><i>Claw</i><button data-k="KeyD">Right</button><button data-k="KeyX">Open</button><button data-k="KeyS">Back</button><button data-k="Space">Close</button></div></div>
-<div id="help"><div><h1>Drive our rover</h1><p>Our arm and rover CAD on a mock-up of the lander from the University Rover Challenge. Drive over the rocks to see the suspension work, then try the lander tasks. Click a camera picture to make it the main view. At the competition, the cameras are all you get.</p><p>Hard mode takes away the orbit view, delays your controls by half a second and gives you fuzzy cameras.</p><p id="tnote">Left pad drives. Right pad moves the claw: tap Pose first to unfold the arm. Drag to look around. With a keyboard you also get wrist control, three control modes and autonomous typing.</p>
-<div id="play"><button id="go" disabled>Loading</button> <button id="hard" disabled>Hard mode</button> <a href="{{ '/' | relative_url }}" style="margin-left:14px">Back to the team website</a></div>
-<div id="cols"><div><div id="tabs"><button class="on">Controls</button><button>Tips for each task</button></div>
-<dl id="tabt" style="display:none">
-<dt>Driving</dt><dd>Press V while you're already rolling, so the arm unfolds on the way. Stop square to what you want. Leave a task by backing straight out before you turn, or the claw sweeps into the lander.</dd>
-<dt>The arm</dt><dd>Mode 2 does nearly everything. Keep the elbow bent: if it goes straight, the arm locks up, so drive closer. Hold Shift for the last few centimeters. Wait for the green "Lined up" message, then hold Space.</dd>
-<dt>Fast order</dt><dd>Open the drawer, do the tube and cache from one spot at the table, put the cache away, then the front panel from bottom to top, then the valve, key and hose.</dd>
-<dt>Drawer</dt><dd>Keep the claw level, grab the red handle and pull straight back about 35 cm. Lift the claw clear before driving off.</dd>
-<dt>Sample tube</dt><dd>Grab it above the middle, lift 15 cm, and let go just above the open socket in the cache. Coming in at a slight angle lets you reach both from one spot.</dd>
-<dt>Cache</dt><dd>Roll the claw a quarter turn to grab the handle, and lift it 25 cm. Lower it into the drawer until it nearly touches, let go, back off, then push the drawer shut with a closed claw.</dd>
-<dt>Latch and panel</dt><dd>Roll the claw a quarter turn, grab the free end of the latch and swing it up, rolling with it (Q). The panel pops open a little. Hook its right edge with a closed claw and pull, then reach behind it and push it wide open.</dd>
-<dt>Typing</dt><dd>Park square to the keyboard with the claw 20 cm in front of it, press T and let go of everything. If it hits wrong letters, park closer and try again. Don't touch the keyboard yourself: it's a penalty.</dd>
-<dt>Switches</dt><dd>Closed claw, rolled a quarter turn. Start under a switch, about 2.5 cm from the panel, and move up. Back off, slide over, repeat.</dd>
-<dt>Button and knob</dt><dd>Push the button straight in with a closed claw. For the knob, open the claw, grab it, and roll clockwise (E) a bit past a quarter turn.</dd>
-<dt>Valve</dt><dd>Grab the right end of the handle and carry it up and over a quarter turn counterclockwise, rolling with it (Q).</dd>
-<dt>Key</dt><dd>Grab it, pull straight out 6 cm, move right 15 cm to the ARM lock, push all the way in, then roll clockwise (E).</dd>
-<dt>Fuel hose</dt><dd>Open the claw wide and grab behind the nozzle. Lift it 15 cm, drive until the port is dead ahead, and push straight in until it says connected.</dd>
-<dt>Big rocks</dt><dd>You can climb them. Go straight up with the arm folded (Z). Straddle one and you'll get beached. Drive fast across a steep side and the rover rolls over, which costs 30 seconds. Creeping with Shift is safer. The biggest one is behind the lander.</dd>
-<dt>Hard mode</dt><dd>Move in short taps and wait for the picture to catch up. Use the claw camera to line up and the arm camera to judge distance.</dd></dl>
-<div class="g" id="tabc"><div class="k"><h2>Rover</h2><div><kbd>↑</kbd><kbd>↓</kbd><span>drive</span></div><div><kbd>←</kbd><kbd>→</kbd><span>turn</span></div><h2>Control mode</h2><div><kbd>1</kbd><span>Joints: each key pair is one motor</span></div><div><kbd>2</kbd><span>Rover axes: claw moves in straight lines</span></div><div><kbd>3</kbd><span>Claw axes: W pushes where the claw points</span></div><h2>Claw</h2><div><kbd>Space</kbd><span>hold to close</span></div><div><kbd>X</kbd><span>hold to open, lets go</span></div></div>
-<div class="k"><h2>Move the claw (modes 2 and 3)</h2><div><kbd>W</kbd><kbd>S</kbd><span>forward / back</span></div><div><kbd>A</kbd><kbd>D</kbd><span>left / right</span></div><div><kbd>R</kbd><kbd>F</kbd><span>up / down</span></div><div><kbd>I</kbd><kbd>K</kbd><span>tilt</span><kbd style="margin-left:10px">J</kbd><kbd>L</kbd><span>turn</span></div><div><kbd>Q</kbd><kbd>E</kbd><span>roll</span></div><h2>Shortcuts</h2><div><kbd>V</kbd><kbd>B</kbd><kbd>Z</kbd><span>go to ready / high / rest pose</span></div><div><kbd>T</kbd><span>autonomous typing</span><kbd style="margin-left:10px">C</kbd><span>camera</span></div><div><kbd>Shift</kbd><span>slow</span><kbd style="margin-left:10px">Backspace</kbd><span>restart</span></div></div></div></div>
-<div><h2>Leaderboard: all ten tasks</h2><table id="boardt" style="width:100%;border-collapse:collapse"><tbody id="board"></tbody></table><p style="font-size:12px;margin-top:8px">Claude's run was a script that knows exactly where everything is. <a id="mail" style="display:none">Email us your time</a></p></div></div>
-<p style="font-size:12px">Joint speeds and the lander are our estimates. The mast and cameras are stand-ins. <span id="count2" style="display:none">We count starts and finished tasks, without names or cookies.</span></p></div></div>
+<section class="wrap split">
+  <div class="stack">
+    <h1>Drive the rover</h1>
+    <p class="lead">Take our rover and its arm through ten University Rover Challenge tasks. Finish all ten and you can put your name on the leaderboard.</p>
+    <a class="button gold big" href="{{ '/play.html' | relative_url }}">Play the game</a>
+  </div>
+  <div class="arm" role="img" aria-label="Line drawing of our robotic arm moving through its poses">
+    <img src="{{ '/assets/img/arm.webp' | relative_url }}" width="960" height="840" alt="" draggable="false">
+  </div>
+</section>
+
+<section class="wrap split scores">
+  <div>
+    <h2>Leaderboard</h2>
+    <table>
+      <tbody id="board">
+        {%- for run in site.data.leaderboard %}
+        <tr><td>{{ forloop.index }}</td><td>{{ run.name | escape }}</td><td>{{ run.mode }}</td><td>{{ run.time }}</td></tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div id="stats" hidden>
+    <h2>Games so far</h2>
+    <dl class="stats">
+      <div><dt>games played</dt><dd id="runs"></dd></div>
+      <div><dt id="timeunit">hours driven</dt><dd id="time"></dd></div>
+      <div><dt>tasks finished</dt><dd id="tasks"></dd></div>
+      <div><dt>finished all ten</dt><dd id="finished"></dd></div>
+    </dl>
+  </div>
+</section>
+
 <script type="importmap">{"imports":{"three":"{{ '/assets/sim/three.module.min.js' | relative_url }}"}}</script>
 <script>window.BOARD = {{ site.data.leaderboard | jsonify }}; window.GAME_DATA = {{ site.data.site.game_data | jsonify }};</script>
+<script type="module" src="{{ '/assets/js/scores.js' | relative_url }}"></script>
 <script src="{{ '/assets/sim/kin.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script type="module">
-const go = document.getElementById('go'), v = '?v={{ site.time | date: "%s" }}';
-try {
-  const r = await fetch("{{ '/assets/sim/arm.bin.gz' | relative_url }}" + v); if (!r.ok) throw Error('Could not load the rover');
-  const total = 2289154, reader = r.body.getReader(), parts = []; let got = 0;
-  for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; go.textContent = 'Loading ' + Math.min(99, Math.round(got / total * 100)) + '%'; }
-  const raw = new Uint8Array(await new Blob(parts).arrayBuffer());
-  window.BIN = raw[0] == 31 && raw[1] == 139 ? await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : raw.buffer;
-  await import("{{ '/assets/sim/sim.js' | relative_url }}" + v); go.disabled = false; go.textContent = 'Start';
-} catch (e) { console.error(e); go.textContent = 'This browser can\'t run the demo'; }
-</script>
-</body></html>
+<script type="module" src="{{ '/assets/js/arm.js' | relative_url }}" data-mesh="{{ '/assets/sim/arm.bin.gz' | relative_url }}?v={{ site.time | date: '%s' }}" id="armjs"></script>
