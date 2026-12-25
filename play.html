@@ -39,7 +39,7 @@ layout: null
 @media(max-height:720px){.j{height:17px}#keys div{height:19px}#tasks li{padding-top:0;padding-bottom:0}}
 </style></head><body>
 <div id="view"></div>
-<div id="home"><img src="{{ '/assets/img/lockup-black.png' | relative_url }}" width="640" height="234" alt="Mizzou Mars Rover Team" draggable="false"></div>
+<a id="home" href="{{ '/' | relative_url }}" aria-label="Mizzou Mars Rover Team home page" draggable="false"><img src="{{ '/assets/img/lockup-black.png' | relative_url }}" width="640" height="234" alt="" draggable="false"></a>
 <div class="p" id="left"><div id="top"><span id="clock">30:00</span><span id="count"></span></div><div id="tag" style="display:none;color:var(--gold);font-weight:600">Hard mode</div><ul id="tasks"></ul><div id="gk">Launch key: <span id="goal"></span><div id="pen"></div></div></div>
 <div id="mid"><div id="state"></div><br><button id="tauto" class="on">Start autonomous typing</button><br class="tc"><div id="msg"></div></div>
 <div class="p" id="bot"><div id="joints"></div>
@@ -56,7 +56,7 @@ layout: null
 <div id="touch"><div class="pad"><button data-k="KeyV">Pose</button><button class="arr" data-k="ArrowUp">↑</button><button id="slow">Slow</button><button class="arr" data-k="ArrowLeft">←</button><i>Drive</i><button class="arr" data-k="ArrowRight">→</button><button data-k="KeyQ" aria-label="Roll claw counterclockwise">Roll<br>↺</button><button class="arr" data-k="ArrowDown">↓</button><button data-k="KeyE" aria-label="Roll claw clockwise">Roll<br>↻</button></div>
 <div class="pad" id="padr"><button data-k="KeyR"></button><button data-k="KeyW" data-w="KeyI"></button><button data-k="KeyF"></button><button data-k="KeyA" data-w="KeyJ"></button><button id="wr" aria-pressed="false">Wrist</button><button data-k="KeyD" data-w="KeyL"></button><button data-k="KeyX">Open</button><button data-k="KeyS" data-w="KeyK"></button><button data-k="Space">Close</button></div></div>
 <div id="set"><div><header><h2>All settings</h2><button id="setx" class="on">Done</button></header>
-<h3>Arm pose</h3><div class="r"><button data-p="KeyV">Ready</button><button data-p="KeyB">High</button><button data-p="KeyZ">Rest</button></div>
+<h3>Arm pose</h3><div class="r"><button data-p="KeyV">Ready</button><button data-p="KeyB">Ground</button></div>
 <h3>Typing task</h3><div class="r"><button data-p="KeyT">Start autonomous typing</button></div>
 <h3>Difficulty and cameras</h3><div id="s_sl"></div><small>A faster arm or a smaller aim error than the defaults keeps your time off the leaderboard.</small><div class="r" style="margin-top:8px"><button id="picb">Hide camera pictures</button></div>
 <h3>Tasks</h3><div id="s_tasks"></div>
@@ -64,9 +64,9 @@ layout: null
 <div id="help"><div><h1>Drive our rover</h1><p>Our rover and arm CAD on a mock-up of the University Rover Challenge lander. Drive over the rocks, then try the ten tasks.</p><p>Hard mode: no orbit view, a half-second delay and fuzzy cameras.</p><p id="tnote">Tap Pose to unfold the arm. The left pad drives, the right pad moves the claw. Light up Wrist to tilt and turn it. The rest is in All settings.</p>
 <div id="play"><button id="go" disabled>Loading</button> <button id="hard" disabled>Hard mode</button></div>
 <div id="cols"><div><div class="g" id="tabc"><div class="k"><h2>Left hand</h2><div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>drive the rover</span></div><div><kbd>R</kbd><kbd>F</kbd><span>claw up / down</span></div><div><kbd>Q</kbd><kbd>E</kbd><span>roll claw</span></div><h2>Either thumb</h2><div><kbd>Space</kbd><span>hold for slow</span></div></div>
-<div class="k"><h2>Right hand</h2><div><kbd>I</kbd><kbd>K</kbd><span>claw forward / back</span></div><div><kbd>J</kbd><kbd>L</kbd><span>claw left / right</span></div><div><kbd>U</kbd><kbd>O</kbd><span>hold to close / open</span></div><div><kbd>N</kbd><kbd>M</kbd><span>turn left / right</span></div><div><kbd>P</kbd><kbd>;</kbd><span>tilt up / down</span></div><h2>Arm poses</h2><div><kbd>Y</kbd><kbd>H</kbd><kbd>B</kbd><span>high / ready / rest</span></div><h2>Other</h2><div><kbd>T</kbd><span>autonomous typing</span></div><div><kbd>Backspace</kbd><span>restart</span></div></div></div></div>
+<div class="k"><h2>Right hand</h2><div><kbd>I</kbd><kbd>K</kbd><span>claw forward / back</span></div><div><kbd>J</kbd><kbd>L</kbd><span>claw left / right</span></div><div><kbd>U</kbd><kbd>O</kbd><span>hold to close / open</span></div><div><kbd>N</kbd><kbd>M</kbd><span>turn left / right</span></div><div><kbd>P</kbd><kbd>;</kbd><span>tilt up / down</span></div><h2>Arm poses</h2><div><kbd>H</kbd><kbd>B</kbd><span>ready / pick up off the ground</span></div><h2>Other</h2><div><kbd>T</kbd><span>autonomous typing</span></div><div><kbd>Backspace</kbd><span>restart</span></div></div></div></div>
 <div><h2>Leaderboard: all ten tasks</h2><table id="boardt" style="width:100%;border-collapse:collapse"><tbody id="board"></tbody></table><p style="font-size:12px;margin-top:8px"><button id="addn" class="on" style="display:none;margin-bottom:8px">Add your name to the board</button><br>Finish all ten tasks to put your name here. <a id="mail" style="display:none">Email us your time</a></p></div></div>
-<p style="font-size:12px">Joint speeds and the lander are our estimates. The mast and cameras are stand-ins. <span id="count2" style="display:none">We count starts and finished tasks, without names or cookies.</span></p></div></div>
+<p style="font-size:12px">Joint speeds and the lander are our estimates. The mast and cameras are stand-ins. <span id="count2" style="display:none">We count starts, finished tasks and camera use, without names or cookies.</span></p></div></div>
 <script type="importmap">{"imports":{"three":"{{ '/assets/sim/three.module.min.js' | relative_url }}"}}</script>
 <script>window.BOARD = {{ site.data.leaderboard | jsonify }}; window.GAME_DATA = {{ site.data.site.game_data | jsonify }};</script>
 <script src="{{ '/assets/sim/kin.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
@@ -74,7 +74,7 @@ layout: null
 const go = document.getElementById('go'), v = '?v={{ site.time | date: "%s" }}';
 try {
   const r = await fetch("{{ '/assets/sim/arm.bin.gz' | relative_url }}" + v); if (!r.ok) throw Error('Could not load the rover');
-  const total = 2289113, reader = r.body.getReader(), parts = []; let got = 0;
+  const total = 2355184, reader = r.body.getReader(), parts = []; let got = 0;
   for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; go.textContent = 'Loading ' + Math.min(99, Math.round(got / total * 100)) + '%'; }
   const raw = new Uint8Array(await new Blob(parts).arrayBuffer());
   window.BIN = raw[0] == 31 && raw[1] == 139 ? await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : raw.buffer;
