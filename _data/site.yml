@@ -9,5 +9,5 @@ email: rover@missouri.edu
 instagram: mizzourover
 github: https://github.com/MizzouRover
 # Web address that collects game starts and times. Leave empty to turn that off.
-game_data:
+game_data: https://script.google.com/macros/s/AKfycbx59k5zaIzIbMEajlwSahjaVFXhpX6kMfb0ifH0JhoMXDDPv-GAWsF8oWPmTh99Gh1ukA/exec
 donate: https://www.zeffy.com/en-US/donation-form/donate-to-mizzou-mars-rover-team
