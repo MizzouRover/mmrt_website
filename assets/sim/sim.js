@@ -649,13 +649,15 @@ function place(R) {
 }
 const TURNS = [[0, 1], [2, 3], [0, 1], [4, 5]], SLOWT = [0, 1, 2, 0, 1, 3, 0, 1, 4, 0, 1, 5];   // which pictures are redrawn on which frame: the claw pair twice as often
 function draw(rt, c, w, h) { rt.setSize(Math.round(w), Math.round(h)); renderer.setRenderTarget(rt); renderer.render(scene, c); renderer.setRenderTarget(null); }
+// the green dot in every view: life size in the orbit view, a few pixels wide on a camera picture w x h whatever its distance
+const dot = (c, w, h, orbit) => { hint.visible = !!S.cand; if (!S.cand) return; const r = c.L ? c.L.f.x * 2 / w : 2 * Math.tan(c.fov * D2R / 2) / h; hint.scale.setScalar(orbit ? 1 : hint.position.distanceTo(c.position) * r * clamp(w * .016, 4, 9) / .009); };
 function render() {
   placeArm(); aim(); drawHose(); mark.matrix.copy(S.tgt); mark.matrixWorldNeedsUpdate = true; if (S.cand) hint.position.copy(S.cand.c); const W = innerWidth, H = innerHeight, P = layout(), list = [1, 2, 3, 4, 5, 6].map(i => i == CAM.main && !S.hard ? 0 : i), pr = renderer.getPixelRatio(), now = performance.now(), fresh = !S.hard || fr < 3 || now - lastPic > 75; if (fresh) lastPic = now;
-  renderer.shadowMap.autoUpdate = true; const c = optics(CAM.main, W / H, 86 * D2R); if (!c.L) c.setViewOffset(W, H, 0, CAM.lift, W, H); mark.visible = CAM.main == 0; hint.visible = CAM.main == 0 && !!S.cand; renderer.setViewport(0, 0, W, H); renderer.setScissor(0, 0, W, H);
+  renderer.shadowMap.autoUpdate = true; const c = optics(CAM.main, W / H, 86 * D2R); if (!c.L) c.setViewOffset(W, H, 0, CAM.lift, W, H); mark.visible = CAM.main == 0; dot(c, W, H, !CAM.main); renderer.setViewport(0, 0, W, H); renderer.setScissor(0, 0, W, H);
   if (S.hard) { if (fresh) { const m = .42 * (c.L ? WIDE : 1); draw(RTM, c, W * m, H * m); mainL = c.L; } show(RTM, 0, 0, W, H, H, mainL); }
   else if (c.L) { const m = Math.min(FINE[0] * pr, 3000 / Math.max(W, H)), L = c.L; draw(RTB, c, W * m, H * m); renderer.shadowMap.autoUpdate = false; const q = L.f.clone().clampScalar(0, .84).multiplyScalar(Math.tan(.84) / .84), k = Math.min(FINE[1] * pr, 2400 / Math.max(W, H)); c.fov = 2 * Math.atan(q.y) / D2R; c.aspect = q.x / q.y; c.updateProjectionMatrix(); draw(RTI, c, W * k * q.x / L.f.x, H * k * q.y / L.f.y); show(RTB, 0, 0, W, H, H, L, q); }
   else renderer.render(scene, c); renderer.shadowMap.autoUpdate = false; mark.visible = hint.visible = false;
-  if (fresh && pics) for (const n of fr < 3 ? [0, 1, 2, 3, 4, 5] : S.hard ? (fr % 2 ? [0, 2, 4] : [1, 3, 5]) : level || c.L ? [SLOWT[fr % 12]] : TURNS[fr % 4]) { const [, , w, h] = P[n], k = optics(list[n], w / h), m = (S.hard ? .62 : pr) * (k.L ? WIDE : 1); draw(RT[n], k, w * m, h * m); RT[n].L = k.L; } if (fresh) fr++;
+  if (fresh && pics) for (const n of fr < 3 ? [0, 1, 2, 3, 4, 5] : S.hard ? (fr % 2 ? [0, 2, 4] : [1, 3, 5]) : level || c.L ? [SLOWT[fr % 12]] : TURNS[fr % 4]) { const [, , w, h] = P[n], k = optics(list[n], w / h), m = (S.hard ? .62 : pr) * (k.L ? WIDE : 1); dot(k, w, h, !list[n]); draw(RT[n], k, w * m, h * m); RT[n].L = k.L; } hint.visible = false; if (fresh) fr++;
   if (pics) P.forEach(([x, y, w, h], n) => { show(RT[n], x, y, w, h, H, RT[n].L); const e = pips[n]; e.classList.toggle('sel', !!S.hard && list[n] == CAM.main); if (e.cam != list[n]) { e.cam = list[n]; e.firstChild.textContent = (TOUCH || n > 1 && innerWidth < 1500 ? CAM.short : CAM.names)[list[n]]; } });
 }
 let mainL = null; const FINE = [.85, .95];   // how finely the two halves of a big wide picture are drawn: rim, middle
@@ -714,7 +716,7 @@ $('tasks').innerHTML = TASKS.map(([k, t]) => `<li id="t_${k}">${t}</li>`).join('
 let wrist = false, slowOn = false; const PADT = { KeyW: 'Fwd', KeyS: 'Back', KeyA: 'Left', KeyD: 'Right', KeyR: 'Up', KeyF: 'Down', KeyI: 'Tilt up', KeyK: 'Tilt down', KeyJ: 'Turn left', KeyL: 'Turn right' };
 function padText() { $('wr').classList.toggle('on', wrist); $('wr').setAttribute('aria-pressed', wrist); for (const b of document.querySelectorAll('#padr [data-k]')) { const t = PADT[wrist && b.dataset.w || b.dataset.k]; if (t) b.textContent = t; } }
 function touchTick(n) {
-  $('tclk').textContent = $('clock').textContent + (WORLD ? '' : `  ${n}/${TASKS.length}`); $('tclk').classList.toggle('hard', !!S.hard); if (!queue.length) slowOn = cmd.has('ShiftLeft'); $('slow').classList.toggle('on', slowOn);
+  $('tclk').textContent = $('clock').textContent + (WORLD ? '  Sandbox' : `  ${n}/${TASKS.length}`); $('tclk').classList.toggle('hard', !!S.hard); if (!queue.length) slowOn = cmd.has('ShiftLeft'); $('slow').classList.toggle('on', slowOn);
   const near = V().setFromMatrixPosition(toolR).applyMatrix4(rover.matrixWorld).distanceTo(V(0, KBY, KBZ).applyMatrix4(FB.matrixWorld)) < .65; $('tauto').classList.toggle('show', near && !S.auto && !S.held && !S.done.type && door.x >= 80 * D2R);
 }
 function hud() { if (TOUCH) padText(); $('keys').innerHTML = KEYS.map(([k, t]) => `<div>${k.split(' ').map(x => `<kbd>${x}</kbd>`).join('')}<span>${t}</span></div>`).join(''); $('cam').textContent = CAM.names[CAM.main]; }
@@ -787,7 +789,7 @@ const SND = (() => {
   return o;
 })();
 
-// ---------- Oliver mode: a 56 x 56 m desert sandbox, far from the lander, for trying out the driving ----------
+// ---------- Sandbox mode (Oliver mode in the code): a 56 x 56 m desert sandbox, far from the lander, for trying out the driving ----------
 // WORLD.h = ground height, WORLD.ride = wheel centre height, WORLD.pull = drive with limited grip. Local map: x east, z south, middle at (OX, 0).
 function makeOliver() {
   const OX = 300, H = 28, N = 468, D = 2 * H / N, W = N + 1, R = K.wheelR, LX = -9, LY = 10, LZ = 5, cars = [], obs = [], posts = [], grp = new THREE.Group(); grp.position.x = OX; scene.add(grp);
@@ -996,7 +998,7 @@ function makeToys(OX, local, posts) {
 let OLI = null; function setOliver(on) {
   WORLD = on ? OLI ||= makeOliver() : null; if (OLI) OLI.show(on); document.body.classList.toggle('oli', on); for (const c of cams) c.far = on ? 260 : 60; scene.fog = on ? new THREE.Fog(0xe2c3a0, 25, 170) : null;
   const s = on ? 7.5 : 3.6, k = sun.shadow.camera; Object.assign(k, { left: -s, right: s, top: s, bottom: -s, far: on ? 32 : 14 }); k.updateProjectionMatrix(); sun.shadow.normalBias = on ? .012 : .004; CAM.r = on ? 4.2 : TOUCH ? 3.6 : 2.6; CAM.th = on ? 2.75 : 2.35; CAM.ph = on ? 1.2 : 1.1;
-  queue.length = 0; cmd.clear(); fr = 0; reset(); CAM.c.set(S.pose.x, SUS.u[0], S.pose.z); for (const e of [$('oli'), $('oli2')]) e.textContent = on ? 'Back to the lander' : 'Oliver mode'; $('flipb').textContent = on ? 'Set it upright' : 'Set it upright (+30 s)';
+  queue.length = 0; cmd.clear(); fr = 0; reset(); CAM.c.set(S.pose.x, SUS.u[0], S.pose.z); for (const e of [$('oli'), $('oli2')]) e.textContent = on ? 'Back to the lander' : 'Sandbox mode'; $('flipb').textContent = on ? 'Set it upright' : 'Set it upright (+30 s)';
 }
 
 // ---------- run ----------
@@ -1006,7 +1008,7 @@ function reset() {
   for (const g of [ST1, ST2]) { g.position.copy(g.home); g.updateMatrixWorld(true); } RACK.set(ST1.position.x, RACK.y, ST1.position.z - .22); door.min = door.v = door.px = 0;
   for (const a of AXES) { a.x = a.toggle ? a.max : 0; if (a.toggle) { a.on = false; a.lamp.material = MAT.dark; } a.popped = a.was = false; a.touched = 0; a.apply(); } const at = (n, m) => { const o = OBJ[n]; Object.assign(o, { held: false, in: null, seat: null, ride: null, lid: null, vy: 0, cool: 0, tw: 0, d: 0, up: null }); o.node.matrixWorld.copy(m); o.node.matrix.copy(m); };
   at('cache', new M4().makeRotationY(-Math.PI / 2).setPosition(ST1.position.x - .02, .32 + CH / 2, ST1.position.z + .1)); at('tube', new M4().setPosition(RACK.x, RACK.y + .062, RACK.z)); OBJ.tube.seat = { par: scene, at: V(RACK.x, RACK.y + .062, RACK.z), y: 0 }; at('hose', holeM(HOLES.hose[0]).setPosition(hs.x, .42 + .03, hs.z)); at('key', new M4()); OBJ.key.in = HOLES.key[0]; OBJ.key.d = HOLES.key[0].depth; poseIn(OBJ.key);
-  if (WORLD) { SUS.u = flat(); WORLD.lq = null; WORLD.om.set(0, 0, 0); WORLD.acc = WORLD.slip = 0; WORLD.fall = WORLD.last = null; WORLD.toys.reset(); } SUS.stop = [0, 0]; SUS.up = []; syncRover(); fkAll(); anchor(); drawScreen(); hud(); say(WORLD ? kt('WASD drives. Esc shows the controls', 'Use the arrows to drive') : kt('H unfolds the arm, then WASD drives', 'Unfold the arm, then drive'));
+  if (WORLD) { SUS.u = flat(); WORLD.lq = null; WORLD.om.set(0, 0, 0); WORLD.acc = WORLD.slip = 0; WORLD.fall = WORLD.last = null; WORLD.toys.reset(); } SUS.stop = [0, 0]; SUS.up = []; syncRover(); fkAll(); anchor(); drawScreen(); hud(); say(WORLD ? kt('Sandbox mode: WASD drives, Esc shows the controls', 'Sandbox mode: use the arrows to drive') : kt('H unfolds the arm, then WASD drives', 'Unfold the arm, then drive'));
 }
 let last = 0, acc = 0, hudT = 0, slow = 0, level = 0;
 const lighter = ms => { slow = ms > 30 ? slow + 1 : Math.max(0, slow - 2); if (slow > 45 && level < 2) { level++; slow = -60; renderer.setPixelRatio([1, .7][level - 1]); } };   // drop resolution on slow computers
@@ -1020,6 +1022,6 @@ if (TOUCH) {
 }
 function frame(t) { if (window.SIM.hold) { last = t; return requestAnimationFrame(frame); } const dt = Math.min(.05, (t - last) / 1000); if (t - last < 400) lighter(t - last); last = t; tick(dt, t); render(); requestAnimationFrame(frame); }
 function tick(dt, t) { while (queue.length && t - queue[0][0] >= S.latency) { const [, d, c] = queue.shift(); if (d) { use('+', LET[c] || c); cmd.add(c); press(c); } else { if (cmd.has(c)) use('-', LET[c] || c); cmd.delete(c); } } acc += dt; while (acc >= 1 / 120) { step(1 / 120); acc -= 1 / 120; } SND.tick(dt); useTick(t); hudT += dt; if (hudT > .1) { hudT = 0; hudTick(); } }
-for (const id of ['oli', 'oli2']) { const e = $(id); e.disabled = false; e.onclick = () => { setOliver(!WORLD); $('set').classList.remove('open'); $('help').classList.add('off'); start(); e.blur(); }; }
+for (const id of ['oli', 'oli2', 'oli3']) { const e = $(id); e.disabled = false; e.onclick = () => { setOliver(!WORLD); $('set').classList.remove('open'); $('help').classList.add('off'); start(); e.blur(); }; }
 reset(); resize(); $('hard').disabled = false; requestAnimationFrame(frame);
 Object.assign(window, { SIM: { ST1, ST2, TANK, S, cmd, step, fk, K, V, OBJ, AXES, door, latch, drawer, valve, knob, button, SW, keys, CAM, FINE, cams, SPOTS, rover, faces, press, reset, fkAll, syncRover, resolve, candidate, blocked: () => blocked(1), drivable: () => !blocked(0, 1), tip, tumble, upright, margin, bellyPen, com, loads, toQ, LIM, gap, D2R, THREE, J3OFF, POSES, holeM, HOLES, hold: false, get tool() { return toolR; }, hudTick, autoType, scene, render, SUS, BOGIE, ROCKS, terr, ride, suspend, wheelAt, linkM, G, cams, plan: { solveArm, clearAt, keyPose, planKeys, spheres, hit, COL }, snd: SND, oliver: setOliver, get world() { return WORLD; } } });
