@@ -1,11 +1,12 @@
 // Fills in the leaderboard and play counts on the Drive page. Times saved in this browser show in gold.
 const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const seconds = text => String(text).split(':').reduce((sum, part) => sum * 60 + Number(part), 0);
+const plain = name => String(name).replace(/[^\w .'-]/g, '').trim(); // the sheet used to drop symbols from names
 const board = document.getElementById('board');
 const runs = (window.BOARD || []).map(run => ({ ...run, time: seconds(run.time) }));
 
 try {
-  for (const run of JSON.parse(localStorage.getItem('mmrt-times') || '[]')) runs.push({ ...run, name: `${run.name} (this browser)`, me: true });
+  for (const run of JSON.parse(localStorage.getItem('mmrt-times') || '[]')) runs.push({ ...run, name: `${run.name} (this browser)`, saved: run.name, me: true });
 } catch { /* storage is blocked, so there is nothing of ours to show */ }
 
 function draw() {
@@ -21,7 +22,7 @@ draw();
 
 const read = query => fetch(window.GAME_DATA + query).then(reply => reply.json());
 if (window.GAME_DATA) {
-  read('').then(times => { runs.push(...times.filter(run => run.time > 0 && run.name && !runs.some(mine => mine.me && mine.name === `${run.name} (this browser)` && Math.abs(mine.time - run.time) < 0.06))); draw(); }).catch(() => {});
+  read('').then(times => { runs.push(...times.filter(run => run.time > 0 && run.name && !runs.some(mine => mine.me && plain(mine.saved) === plain(run.name) && Math.abs(mine.time - run.time) < 0.06))); draw(); }).catch(() => {});
   read('?stats=1').then(total => {
     if (!(total.runs > 0)) return;
     const set = (id, text) => { document.getElementById(id).textContent = text.toLocaleString('en-US'); };
