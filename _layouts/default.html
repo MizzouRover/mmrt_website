@@ -32,6 +32,8 @@
   <a href="https://www.instagram.com/{{ site.data.site.instagram }}/">Instagram</a>
   <a href="{{ site.data.site.github }}">GitHub</a>
   <a href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a>
+  <span>We count visits by approximate city, without names or cookies.</span>
 </footer>
+<script src="{{ '/assets/js/reach.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-to="{{ site.data.site.game_data }}" defer></script>
 </body>
 </html>
