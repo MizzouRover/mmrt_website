@@ -147,8 +147,9 @@ const ST1 = stand(-2.7, 2.2, .34, .62, .32), cn = V(Math.cos(240 * D2R), 0, Math
 const TANK = V(hs.x + .75, 0, hs.z - .6); { const t = cyl(scene, MAT.dark, .2, .55, [hs.x + .75, .275, hs.z - .6]); label(scene, 'FUEL', .2, .07, [hs.x + .75, .35, hs.z - .395]); }
 
 // ---------- loose objects ----------
+const SOCK = V(.075, .035, .035), CATCH = .022;                    // tube socket in the cache: where the tube's middle ends up, and how far off centre it still finds its way in
 const OBJ = {}; const obj = (name, o) => { const g = new THREE.Group(); scene.add(g); g.matrixAutoUpdate = false; OBJ[name] = Object.assign({ name, node: g, vy: 0, held: false, seat: null, pts: [] }, o); return g; };
-{ const g = obj('cache', { mass: 5, half: V(CW / 2, CH / 2, CD / 2), low: -CH / 2, title: 'Cache box' }); mesh(new THREE.BoxGeometry(CW, CH, CD), MAT.red, g); label(g, 'URC', .1, .05, [0, 0, CD / 2 + .001], '#fff'); label(g, 'URC', .1, .05, [0, 0, -CD / 2 - .001], '#fff').rotation.y = Math.PI; const y = CH / 2 + HB; cyl(g, MAT.black, .0125, .12, [0, y, 0], 'x'); for (const s of [-1, 1]) cyl(g, MAT.black, .008, HB, [s * .055, CH / 2 + HB / 2, 0]); cyl(g, MAT.hole, .015, .003, [.075, CH / 2 + .0005, .035]); cyl(g, MAT.steel, .017, .002, [.075, CH / 2 + .0002, .035]); OBJ.cache.seg = [V(-.045, y, 0), V(.045, y, 0)]; OBJ.cache.w = .025; for (const a of [-1, 1]) for (const c of [-1, 1]) { OBJ.cache.pts.push(V(a * (CW / 2 - .002), -CH / 2 + .003, c * (CD / 2 - .002))); } }
+{ const g = obj('cache', { mass: 5, half: V(CW / 2, CH / 2, CD / 2), low: -CH / 2, title: 'Cache box' }); mesh(new THREE.BoxGeometry(CW, CH, CD), MAT.red, g); label(g, 'URC', .1, .05, [0, 0, CD / 2 + .001], '#fff'); label(g, 'URC', .1, .05, [0, 0, -CD / 2 - .001], '#fff').rotation.y = Math.PI; const y = CH / 2 + HB; cyl(g, MAT.black, .0125, .12, [0, y, 0], 'x'); for (const s of [-1, 1]) cyl(g, MAT.black, .008, HB, [s * .055, CH / 2 + HB / 2, 0]); cyl(g, MAT.hole, .015, .003, [.075, CH / 2 + .0005, .035]); cyl(g, MAT.steel, CATCH, .002, [SOCK.x, CH / 2 + .0002, SOCK.z]); OBJ.cache.seg = [V(-.045, y, 0), V(.045, y, 0)]; OBJ.cache.w = .025; for (const a of [-1, 1]) for (const c of [-1, 1]) { OBJ.cache.pts.push(V(a * (CW / 2 - .002), -CH / 2 + .003, c * (CD / 2 - .002))); } }
 { const g = obj('tube', { mass: .03, low: -.06, title: 'Sample tube' }); cyl(g, MAT.glass, .009, .12, [0, 0, 0]); cyl(g, MAT.brass, .0085, .05, [0, -.03, 0]); cyl(g, MAT.blue, .011, .02, [0, .06, 0]); OBJ.tube.seg = [V(0, -.01, 0), V(0, .055, 0)]; OBJ.tube.w = .019; }
 { const g = obj('hose', { mass: .6, low: -.03, title: 'Hose fitting' }); cyl(g, MAT.alu, .029, .06, [0, 0, .015], 'z'); cyl(g, MAT.hole, .0245, .061, [0, 0, .0156], 'z'); cyl(g, MAT.black, .024, .07, [0, 0, -.045], 'z'); OBJ.hose.seg = [V(0, 0, -.078), V(0, 0, 0)]; OBJ.hose.w = .05; OBJ.hose.skew = .8; cyl(g, MAT.black, .019, .05, [0, -.03, -.03]); }
 { const g = obj('key', { mass: .02, low: -.012, title: 'Key' }); cyl(g, MAT.brass, .005, .026, [0, 0, .013], 'z'); mesh(new THREE.BoxGeometry(.011, .032, .036), MAT.gold, g, [0, 0, -.018]); marker(g, .01, 21, [0, 0, -.0362]); g.children[2].rotation.y = Math.PI; OBJ.key.seg = [V(0, 0, -.03), V(0, 0, -.012)]; OBJ.key.w = .011; OBJ.key.flat = true; }
@@ -263,10 +264,17 @@ function spheres() {
   const g = gap(S.open) / 2, back = .055 * (1 - Math.cos(S.open));
   for (const s of [-1, 1]) for (const [dx, r] of [[0, .0068], [-.022, .0068], [-.05, .008]]) for (const f of dx ? [0] : [-.0035, .0035]) o.push([5, V(TIPX - .0068 - back + dx, 0, 0).add(V(0, CY, CZ)).add(V(0, .0684, .99766).multiplyScalar(s * (g * (dx < -.04 ? .6 : 1) + .0052))).add(V(0, .99766, -.0684).multiplyScalar(f)), r, 'tip']);
   for (const p of SPH) o.push(p);
-  const h = S.held && S.held.free; if (h && !h.in) { const inv = T[5].clone().invert().multiply(W0.clone().invert()); for (const p of h.pts) o.push([5, p.clone().applyMatrix4(h.node.matrixWorld).applyMatrix4(inv), .003, 'load']); }
+  const h = S.held && S.held.free; if (h && !h.in) { const inv = T[5].clone().invert().multiply(W0.clone().invert()); for (const p of h.pts) o.push([5, p.clone().applyMatrix4(h.node.matrixWorld).applyMatrix4(inv), .003, 'load']);
+    if (h.name == 'tube') TUBEPTS.forEach((p, i) => o.push([5, p.clone().applyMatrix4(h.node.matrixWorld).applyMatrix4(inv), TUBER, i ? 'tube' : 'tubeEnd'])); }
   return o;
 }
 const _i = new M4(), _p = V(), _c = V();
+const TUBER = .009, TUBEPTS = [-.051, -.02, .01].map(y => V(0, y, 0));   // the carried sample tube as spheres, the bottom one first
+function tubeHit(p, r, end) {                                      // carried tube against the cache box. Its bottom end may go down the socket, and then stays in it
+  const b = OBJ.cache, l = p.clone().applyMatrix4(_i.copy(b.node.matrixWorld).invert()), dx = l.x - SOCK.x, dz = l.z - SOCK.z, d = Math.hypot(dx, dz), deep = CH / 2 + r - l.y;
+  if (Math.abs(l.x) < CW / 2 && Math.abs(l.z) < CD / 2 && l.y > -CH / 2 && deep > 0) { const under = SOCK.y - .06 + r - l.y; if (end && d < .03 && under > 0) return [V(0, 1, 0).transformDirection(b.node.matrixWorld), under]; if (d < .008 || !end && d < .03) return null; if (deep > .012 && d < .03) return [V(-dx / d, 0, -dz / d).transformDirection(b.node.matrixWorld), d - .008]; if (d < CATCH) return [V(-dx / d * .85, .53, -dz / d * .85).transformDirection(b.node.matrixWorld), Math.min(deep, d - .008)]; }   // the ring leads it in
+  return hit({ node: b.node, c: V(), h: b.half }, p, r);
+}
 function hit(c, p, r) {                                            // sphere against a box: [normal out of the box, overlap]
   _i.copy(c.node.matrixWorld).invert(); _p.copy(p).applyMatrix4(_i).sub(c.c); const h = c.h; if (Math.abs(_p.x) > h.x + r || Math.abs(_p.y) > h.y + r || Math.abs(_p.z) > h.z + r) return null;
   _c.set(clamp(_p.x, -h.x, h.x), clamp(_p.y, -h.y, h.y), clamp(_p.z, -h.z, h.z)); const d = _p.clone().sub(_c), L = d.length(); let n, pen;
@@ -282,6 +290,7 @@ function resolve() {                                               // push the a
   for (let it = 0; it < 6; it++) {
     let best = null; left = 0;
     for (const [i, p0, r, kind] of sp) { const p = p0.clone().applyMatrix4(T[i]).applyMatrix4(W0);
+      if (kind == 'tube' || kind == 'tubeEnd') { const h = tubeHit(p, r, kind == 'tubeEnd'); if (h && h[1] > Math.max(left, 2e-5)) { left = h[1]; best = [p, h[0], h[1], i, kind]; } continue; }
       const gy = terr(p.x, p.z); if (p.y - gy < r) { const pen = r - p.y + gy; if (pen > left) { left = pen; best = [p, V(0, 1, 0), pen, i, kind]; } }
       for (const c of near) { if (c.self && (i < 2 || kind == 'load') || grip && kind == 'tip') continue; if (heldAx && c.mover && (c.mover == heldAx || c.mover == door || c.mover == latch)) continue; const h = hit(c, p, r); if (!h || h[1] < 2e-5) continue; if (kind == 'load' && h[1] > .05) continue;
         if ((c.mover == door || c.mover == latch) && !door.locked()) { if (swing(c, p, r)) continue; } else if (c.mover && c.mover.push(p, h[0], h[1])) { S.contactT = .1; continue; } if (h[1] > left) { left = h[1]; best = [p, h[0], h[1], i, kind, c]; } } }
@@ -324,10 +333,14 @@ function keepLock(cl, op) {
 function letGo(why) {
   const h = S.held; if (!h) return; S.held = null; if (h.free) { const o = h.free; o.held = false; if (!o.in) settle(o); } if (why) say(why, 1);
 }
+function tubeHome(h, o) {                                          // a carried tube clicks home once its end is in the socket. One picked up out of the socket has to clear the lid first
+  const l = V(0, -.06, 0).applyMatrix4(o.node.matrixWorld).applyMatrix4(_i.copy(OBJ.cache.node.matrixWorld).invert()), deep = CH / 2 - l.y, d = Math.hypot(l.x - SOCK.x, l.z - SOCK.z);
+  if (deep <= 0) h.over = true; else if (deep < CH && d < .03 && (h.over ? deep > .015 && d < .015 : d > .012) && intoSocket(o)) { S.held = null; o.held = false; say(h.over ? 'Sample tube clicked in. Open the claw' : 'Lift the tube straight out'); }
+}
 const pull = [];                                                   // constraint corrections for the arm this step
 function followHeld(dt) {
   const h = S.held; if (!h) return; const Tw = rover.matrixWorld.clone().multiply(toolR), pad = V().setFromMatrixPosition(Tw);
-  if (h.free) { const o = h.free; if (o.in) return slotted(o, Tw); o.node.matrixWorld.multiplyMatrices(Tw, h.rel); o.node.matrix.copy(o.node.matrixWorld); if (o.name == 'key' || o.name == 'hose') tryEnter(o); return; }
+  if (h.free) { const o = h.free; if (o.in) return slotted(o, Tw); o.node.matrixWorld.multiplyMatrices(Tw, h.rel); o.node.matrix.copy(o.node.matrixWorld); if (o.name == 'key' || o.name == 'hose') tryEnter(o); if (o.name == 'tube') tubeHome(h, o); return; }
   const a = h.ax, want = pad.clone().sub(h.off.clone().applyMatrix4(new M4().extractRotation(Tw))), cur = h.local.clone().applyMatrix4(h.g.node.matrixWorld);
   if (h.twist) { const d = a.wdir(), up = V(0, 1, 0).transformDirection(Tw), pj = v => v.clone().addScaledVector(d, -v.dot(d)).normalize(), u0 = pj(h.up), u1 = pj(up); a.set(a.x + Math.atan2(u0.clone().cross(u1).dot(d), u0.dot(u1))); h.up = up; }
   else if (!(a.locked && a.locked())) { if (a.kind == 'slide') a.set(a.x + want.clone().sub(cur).dot(a.wdir())); else { const d = a.wdir(), p = a.wpiv(), pj = v => { const r = v.clone().sub(p); return r.addScaledVector(d, -r.dot(d)); }, r0 = pj(cur), r1 = pj(want); a.set(a.x + Math.atan2(r0.clone().cross(r1).dot(d), r0.dot(r1))); } }
@@ -371,24 +384,42 @@ const seatM = s => { const m = new M4().makeRotationY((s.flip ? Math.PI : 0) + (
 // The drawer stops when something riding in it would hit the lander around the opening.
 const EDGES = o => { const h = halfOf(o), P = []; for (const a of [-1, 1]) for (const b of [-1, 1]) for (const c of [-1, 1]) P.push(V(a * h.x, b * h.y, c * h.z)); if (o.name == 'cache') { const y = CH / 2 + HB; for (const a of [-.06, .06]) P.push(V(a, y + .0125, 0), V(a, y, .0125), V(a, y, -.0125)); } return P; };
 drawer.set = function (x) {
-  this.shove = 0; if (x < this.x) { let lim = this.min, who; for (const o of Object.values(OBJ)) { const s = o.seat; if (o.held || !(o.ride || s && s.par == drawN && s.y > .02)) continue; const m = o.ride || seatM(s); o.edges ??= EDGES(o); for (const e of o.edges) { const p = e.clone().applyMatrix4(m); if ((p.y > RY1 - .002 || Math.abs(p.x) > .199) && -p.z > lim) { lim = -p.z; who = o; } } }
-    if (lim > x && who) { lim = Math.min(lim, this.x); this.shove = Math.min(lim - x, .0004); S.contactT = .1; if (who.ride && !this.jam) say(who.title + ' is jammed. Pull the drawer out and reseat it', 1); if (who.ride) this.jam = 60; x = Math.max(x, lim); } }
+  this.shove = 0; if (x < this.x) { let lim = this.min, who; for (const o of Object.values(OBJ)) { const s = o.seat; const lid = o.lid && OBJ.cache.seat && OBJ.cache.seat.par == drawN; if (o.held || !(o.ride || lid || s && s.par == drawN && s.y > .02)) continue; const m = o.ride || (lid ? new M4().copy(drawN.matrixWorld).invert().multiply(o.node.matrixWorld) : seatM(s)); o.edges ??= EDGES(o); for (const e of o.edges) { const p = e.clone().applyMatrix4(m); if ((p.y > RY1 - .002 || Math.abs(p.x) > .199) && -p.z > lim) { lim = -p.z; who = o; } } }
+    if (lim > x && who) { lim = Math.min(lim, this.x); this.shove = Math.min(lim - x, .0004); S.contactT = .1; const loose = who.ride || who.lid; if (loose && !this.jam) say(who.title + ' is jammed. Pull the drawer out and reseat it', 1); if (loose) this.jam = 60; x = Math.max(x, lim); } }
   return Axis.prototype.set.call(this, x);
 };
+function intoSocket(o) {                                            // let go anywhere over the socket's ring, up to about 30 deg off upright: it slides in and straightens up
+  const r = new M4().copy(OBJ.cache.node.matrixWorld).invert().multiply(o.node.matrixWorld), p = V().setFromMatrixPosition(r).sub(SOCK), u = V(0, 1, 0).transformDirection(r), foot = V(0, -.06, 0).applyMatrix4(r).sub(SOCK);
+  if (Math.min(Math.hypot(p.x, p.z), Math.hypot(foot.x, foot.z)) > CATCH || p.y < -.02 || p.y > .19 || u.y < .86) return false;
+  o.seat = { par: OBJ.cache.node, at: SOCK, y: Math.max(0, p.y), x: p.x, z: p.z, k: 1, guide: true, a0: Math.atan2(u.z, u.y), b0: Math.asin(clamp(-u.x, -1, 1)), a: 0, b: 0 }; o.vy = 0; return true;
+}
+function guide(s, dt) {                                            // centre and straighten above the lid first, then drop in
+  s.k = Math.max(0, s.k - dt / .2); s.a = s.a0 * s.k; s.b = s.b0 * s.k; const lim = s.k > .25 ? Math.min(s.y, .088) : 0; s.y = Math.max(lim, s.y - .5 * dt);
+}
+// Loose things and the cache box: they land on its lid and travel with it, or get moved out sideways. Returns the lid height under o, or null.
+function onLid(o, p, hh, ext, dt) {
+  const n = OBJ.cache.node, M = n.matrixWorld, e = o.node.matrixWorld.elements; if (M.elements[5] < .9) return null; const l = p.clone().applyMatrix4(_i.copy(M).invert()), r = Math.min(hh.x, hh.z), y = V(l.x, CH / 2, l.z).applyMatrix4(M).y, bot = p.y - ext;
+  if (Math.abs(l.x) > CW / 2 + r || Math.abs(l.z) > CD / 2 + r || bot > y + .2 || p.y + ext < y - CH) return null; const shift = v => { v.transformDirection(M).multiplyScalar(.5 * dt); e[12] += v.x; e[14] += v.z; };
+  if (Math.abs(l.x) < CW / 2 && Math.abs(l.z) < CD / 2 && p.y > y) { if (bot < y + HB + .0125 && Math.abs(l.x) < .0675 + r && Math.abs(l.z) < .0125 + r) shift(V(0, 0, l.z < 0 ? -1 : 1)); return y; }   // off the handle
+  if (bot < y - .001) { const gx = CW / 2 - Math.abs(l.x), gz = CD / 2 - Math.abs(l.z); shift(gx < gz ? V(l.x < 0 ? -1 : 1, 0, 0) : V(0, 0, l.z < 0 ? -1 : 1)); }
+  return null;
+}
 function settle(o) {                                               // after letting go: into a socket, or fall
   const tryS = (name, par, at, lat, deep) => { const r = new M4().copy(par.matrixWorld).invert().multiply(o.node.matrixWorld), p = V().setFromMatrixPosition(r).sub(at), up = V(0, 1, 0).transformDirection(r), x = V(1, 0, 0).transformDirection(r); if (Math.abs(p.x) < lat && Math.abs(p.z) < lat && p.y > -.02 && p.y < deep && up.y > .97 && (name != 'cache' || Math.abs(x.x) > .96)) { const f = name == 'cache' && x.x < 0; if (name == 'cache') lodge(o); else o.seat = { par, at, y: Math.max(0, p.y), flip: f }; return true; } return false; };
-  if (o.name == 'cache' && tryS('cache', drawN, V(0, .45 + CH / 2, SLZ), CL + .006, .11)) return; if (o.name == 'tube') { if (tryS('tube', OBJ.cache.node, V(.075, .035, .035), .0075, .14)) return; if (tryS('tube', scene, V(RACK.x, RACK.y + .062, RACK.z), .01, .1)) return; }
+  if (o.name == 'cache' && tryS('cache', drawN, V(0, .45 + CH / 2, SLZ), CL + .006, .11)) return; if (o.name == 'tube') { if (intoSocket(o)) return; if (tryS('tube', scene, V(RACK.x, RACK.y + .062, RACK.z), .01, .1)) return; }
   o.seat = null; o.vy = 0; S.fell = o;
 }
 const TOPS = () => COL.filter(c => !c.self && !(c.mover && c.mover != drawer));
 function drop(o, dt) {
-  if (o.held || o.in) { o.ride = null; if (o.in && !o.held) poseIn(o); return; }
+  if (o.held || o.in) { o.ride = o.lid = null; if (o.in && !o.held) poseIn(o); return; }
   if (o.ride) { o.node.matrixWorld.multiplyMatrices(drawN.matrixWorld, o.ride); o.node.matrix.copy(o.node.matrixWorld); return; }   // lying in the drawer: goes where it goes
-  if (o.seat) { const s = o.seat; if (s.k === undefined) s.y = Math.max(0, s.y - .5 * dt); else wiggle(s, dt); if (s.par != scene || s.y > 0 || !s.init) { s.init = 1; const m = rigid(s.par, seatM(s)); o.node.matrixWorld.copy(m); o.node.matrix.copy(m); } return; }
+  if (o.lid) { if (OBJ.cache.node.matrixWorld.elements[5] > .85) { o.node.matrixWorld.multiplyMatrices(OBJ.cache.node.matrixWorld, o.lid); o.node.matrix.copy(o.node.matrixWorld); return; } o.lid = null; }   // standing on the cache box: goes where it goes
+  if (o.seat) { const s = o.seat; if (s.k === undefined) s.y = Math.max(0, s.y - .5 * dt); else if (s.guide) guide(s, dt); else wiggle(s, dt); if (s.par != scene || s.y > 0 || !s.init) { s.init = 1; const m = rigid(s.par, seatM(s)); o.node.matrixWorld.copy(m); o.node.matrix.copy(m); } return; }
   const p = V().setFromMatrixPosition(o.node.matrixWorld), e = o.node.matrixWorld.elements, hh = halfOf(o), ext = Math.abs(e[1]) * hh.x + Math.abs(e[5]) * hh.y + Math.abs(e[9]) * hh.z; let top = terr(p.x, p.z), on = null;
   const D = p.clone().applyMatrix4(_i.copy(drawN.matrixWorld).invert()), foot = []; if (o.name == 'cache' && Math.abs(D.x) < .191 && D.z > -.34 && D.z < .012) for (let i = -8; i <= 8; i++) for (let j = -5; j <= 5; j++) foot.push(V(i / 8 * hh.x, 0, j / 5 * hh.z).applyMatrix4(o.node.matrixWorld));   // over the drawer its whole footprint counts, so it can't sink through the slot walls
   for (const c of TOPS()) { const l = p.clone().applyMatrix4(_i.copy(c.node.matrixWorld).invert()).sub(c.c), y = c.c.clone().applyMatrix4(c.node.matrixWorld).y + c.h.y; const mine = c.mover == drawer, over = mine && foot.length ? foot.some(f => { const q = f.clone().applyMatrix4(_i).sub(c.c); return Math.abs(q.x) < c.h.x && Math.abs(q.z) < c.h.z; }) : Math.abs(l.x) < c.h.x && Math.abs(l.z) < c.h.z; if (over && y < p.y - ext + (mine && foot.length ? .09 : .02) && y > top) { top = y; on = mine; } }
-  const bot = p.y - ext; if (bot > top + .0005) { o.vy += 9.81 * dt; const dy = Math.min(o.vy * dt, bot - top); e[13] -= dy; if (bot - dy <= top + .0006) { if (o.vy > .8) say(o.title + (top < .2 ? ' fell on the ground' : ' dropped'), 1); o.vy = 0; } } else { o.vy = 0; if (on) { if (o.name == 'cache' && lodge(o)) return; if (bot < top - .0005) e[13] += Math.min(top - bot, .4 * dt); else o.ride = new M4().copy(drawN.matrixWorld).invert().multiply(o.node.matrixWorld); } } o.node.matrix.copy(o.node.matrixWorld);
+  const ly = o.name == 'cache' ? null : onLid(o, p, hh, ext, dt), lid = ly !== null && ly > top; if (lid) { top = ly; on = null; }
+  const bot = p.y - ext; if (bot > top + .0005) { o.vy += 9.81 * dt; const dy = Math.min(o.vy * dt, bot - top); e[13] -= dy; if (bot - dy <= top + .0006) { if (o.vy > .8) say(o.title + (top < .2 ? ' fell on the ground' : ' dropped'), 1); o.vy = 0; } } else { o.vy = 0; if (lid) { if (o.name == 'tube' && intoSocket(o)) return; if (bot < top - .0005) e[13] += Math.min(top - bot, .4 * dt); else o.lid = new M4().copy(OBJ.cache.node.matrixWorld).invert().multiply(o.node.matrixWorld); } else if (on) { if (o.name == 'cache' && lodge(o)) return; if (bot < top - .0005) e[13] += Math.min(top - bot, .4 * dt); else o.ride = new M4().copy(drawN.matrixWorld).invert().multiply(o.node.matrixWorld); } } o.node.matrix.copy(o.node.matrixWorld);
 }
 
 // ---------- keyboard on the lander ----------
@@ -518,7 +549,7 @@ function step(dt) {
   if (S.held && S.held.ax == latch && latch.x > 85 * D2R) { S.held = null; say('Latch open. Hook the door edge, or grab the latch again and pull'); S.cool = 1; }
   for (const n of ['cache', 'tube', 'hose', 'key']) { const o = OBJ[n]; if (o.cool > 0) o.cool -= dt; drop(o, dt); } if (WORLD) { WORLD.toys.step(dt); WORLD.last = { ...S.pose }; } keyboard();
   // tasks
-  const D = S.done; if (door.x > 80 * D2R) D.door = 1; if (valve.x > 82 * D2R) D.valve = 1; if (SW.every(a => a.on)) D.sw = 1; if (knob.x > 85 * D2R) D.knob = 1; if (OBJ.tube.seat && OBJ.tube.seat.par == OBJ.cache.node) D.tube = 1; if (OBJ.cache.seat && OBJ.cache.seat.par == drawN && OBJ.cache.seat.y < .002 && drawer.x < .006) D.cache = 1;
+  const D = S.done; if (door.x > 80 * D2R) D.door = 1; if (valve.x > 82 * D2R) D.valve = 1; if (SW.every(a => a.on)) D.sw = 1; if (knob.x > 85 * D2R) D.knob = 1; if (OBJ.tube.seat && OBJ.tube.seat.par == OBJ.cache.node && OBJ.tube.seat.y < .01) D.tube = 1; if (OBJ.cache.seat && OBJ.cache.seat.par == drawN && OBJ.cache.seat.y < .002 && drawer.x < .006) D.cache = 1;
 }
 const sideAxis = R => { const f = V(1, 0, 0).applyMatrix4(R), s = f.clone().cross(V(0, 1, 0)); return s.length() > .25 ? s.normalize() : V(0, 0, 1).applyMatrix4(R); };
 const outline = o => { const c = Math.cos(o.yaw), s = Math.sin(o.yaw), w = (x, z) => [o.x + c * x + s * z, o.z - s * x + c * z], pts = []; for (let i = 0; i <= 8; i++) { const z = -.53 + i * .1325; pts.push(w(.13, z * .6), w(-.7, z)); } for (const sd of [-1, 1]) for (const x of [.74, .66, .55, .44, .3, .1, -.1, -.4, -.7]) for (const z of [.43, .53]) pts.push(w(x, sd * z)); return pts; };
@@ -686,12 +717,17 @@ const SND = (() => {
     arm = voice([osc('sawtooth', 90), osc('triangle', 180, 9)], 'lowpass', 1000); claw = voice([osc('square', 260)], 'lowpass', 900); wheels = voice([osc('sawtooth', 45), osc('sawtooth', 45, 14)], 'lowpass', 450); dirt = voice([hiss()], 'lowpass', 420); load();
   }
   const set = (v, g, f) => { const t = now(); if (Math.abs(g - v.v) > .001 || !g && v.v) { v.v = g; v.g.setTargetAtTime(g, t, .04); } if (g && f) for (const s of v.src) s.frequency.setTargetAtTime(f * (s.type == 'triangle' ? 2 : 1), t, .05); };
-  const env = (node, g, len, at) => { const e = o.ctx.createGain(); e.gain.setValueAtTime(g, at); e.gain.exponentialRampToValueAtTime(.0005, at + len); node.connect(e).connect(o.out); node.start(at); node.stop(at + len); };
+  let dest = null;                                                 // where one-shot sounds made in code go; the slide stops put a left/right panner here
+  const env = (node, g, len, at) => { const e = o.ctx.createGain(); e.gain.setValueAtTime(g, at); e.gain.exponentialRampToValueAtTime(.0005, at + len); node.connect(e).connect(dest || o.out); node.start(at); node.stop(at + len); };
   const tone = (f, len, g, at = 0, to = f, type = 'sine') => { const s = osc(type, f), t = now() + at; s.frequency.setValueAtTime(f, t); s.frequency.exponentialRampToValueAtTime(to, t + len); env(s, g, len, t); };
-  const puff = (f, len, g, at = 0) => { const s = hiss(), l = o.ctx.createBiquadFilter(), e = o.ctx.createGain(), t = now() + at; l.type = 'bandpass'; l.frequency.value = f; e.gain.setValueAtTime(g, t); e.gain.exponentialRampToValueAtTime(.0005, t + len); s.connect(l).connect(e).connect(o.out); s.start(t, Math.random()); s.stop(t + len); };
+  const puff = (f, len, g, at = 0) => { const s = hiss(), l = o.ctx.createBiquadFilter(), e = o.ctx.createGain(), t = now() + at; l.type = 'bandpass'; l.frequency.value = f; e.gain.setValueAtTime(g, t); e.gain.exponentialRampToValueAtTime(.0005, t + len); s.connect(l).connect(e).connect(dest || o.out); s.start(t, Math.random()); s.stop(t + len); };
+  const clunk = (k, side) => {                                     // the slide's carriage meets its end stop: a knock and a short ring, from that side, the left one lower
+    const c = o.ctx, v = .45 + .55 * k, f = side < 0 ? .8 : 1.12; if (c.createStereoPanner) { dest = c.createStereoPanner(); dest.pan.value = .7 * side; dest.connect(o.out); }
+    try { tone(170 * f, .13, .6 * v, 0, 70 * f); puff(1500 * f, .035, .6 * v); tone(610 * f, .16, .1 * v, .004, 590 * f, 'triangle'); } finally { dest = null; } };
   const FX = {
     dot: () => tone(880, .07, .05), grip: () => { puff(1800, .05, .35); tone(190, .09, .3, .01, 120); }, drop: () => puff(1300, .05, .22), key: () => puff(2600, .025, .3), click: () => { puff(3000, .03, .4); tone(420, .03, .12); },
     hit: () => { tone(150, .12, .3, 0, 60); puff(700, .06, .3); }, thud: k => { tone(110, .2, .55 * k, 0, 42); puff(400, .12, .5 * k); }, crash: () => { for (const [t, k] of [[0, 1], [.22, .7], [.5, .5]]) { tone(90, .3, .6 * k, t, 35); puff(900, .2, .5 * k, t); } },
+    stopL: k => clunk(k, -1), stopR: k => clunk(k, 1),
     task: () => { tone(659, .16, .16, 0, 659, 'triangle'); tone(988, .32, .16, .11, 988, 'triangle'); }, win: () => [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i == 4 ? .9 : .22, .17, .35 + i * .13, f, 'triangle')),
   };
   // recorded sounds: bank[slot] = { bufs, gain, loop: [start, end] }. Empty bufs = silent. A slot without an entry uses the sound made in code.
@@ -706,7 +742,9 @@ const SND = (() => {
   o.tick = dt => {
     if (!o.ctx || o.ctx.state != 'running') { was = null; return; }
     const s = { t: S.t, q: S.q.slice(), open: S.open, held: S.held, hit: S.contactT > 0, dot: S.cand && S.cand.g, flip: S.flip, n: Object.keys(S.done).length, keys: keys.reduce((n, k) => n + k.down, 0), sw: SW.map(a => a.on).join() + button.was, vy: Object.values(OBJ).map(b => b.held ? 0 : b.vy), a: 0, c: 0 }, w = was; was = s; if (!w || s.t < w.t || dt <= 0) return;   // first frame or a restart: nothing to compare with
-    const ease = (a, b) => a + (Math.min(1, b) - a) * Math.min(1, dt / .07), T = o.ctx.currentTime; s.a = ease(w.a, Math.max(...s.q.map((q, i) => Math.abs(q - w.q[i]) / dt / VMAX[i]))); s.c = ease(w.c, Math.abs(s.open - w.open) / dt / .75);
+    const ease = (a, b) => a + (Math.min(1, b) - a) * Math.min(1, dt / .07), T = o.ctx.currentTime;
+    { const q = s.q[0], [lo, hi] = LIM[0], v = (q - w.q[0]) / dt, e = q <= lo + 1e-4 ? -1 : q >= hi - 1e-4 ? 1 : 0; s.sv = v; s.stop = e || (w.stop < 0 && q < lo + .004 || w.stop > 0 && q > hi - .004 ? w.stop : 0);   // counts again once it has moved 4 mm off the stop
+      if (e && e != w.stop && w.stop !== undefined) { const k = Math.max(Math.abs(v), Math.abs(w.sv || 0)) / VMAX[0]; if (k > .05) play(e * slideDir.z > 0 ? 'stopR' : 'stopL', Math.min(1, k)); } } s.a = ease(w.a, Math.max(...s.q.map((q, i) => Math.abs(q - w.q[i]) / dt / VMAX[i]))); s.c = ease(w.c, Math.abs(s.open - w.open) / dt / .75);
     const F = o.force, a = F.arm || (s.a > .02 && !S.flip ? s.a : 0), c = F.claw || (s.c > .05 ? s.c : 0), d = F.wheels || (S.flip ? 0 : Math.min(1, Math.hypot(S.drv[0], S.drv[1] * .5) / .72)), dr = d > .02 ? d : 0;
     set(arm, bank.arm ? 0 : a && .035 + .07 * a, 75 + 150 * a); set(claw, bank.claw ? 0 : c && .02 + .025 * c, 190 + 110 * c); set(wheels, bank.wheels ? 0 : dr && .05 + .13 * dr, 55 + 60 * dr); set(dirt, bank.wheels ? 0 : dr * .16);
     loop('arm', a && .4 + .6 * a, .8 + .4 * a); loop('claw', c && .5 + .5 * c, .85 + .3 * c); loop('wheels', dr && .35 + .65 * dr, .75 + .35 * dr, .09); loop('wind', F.wind || (S.running ? 1 : 0), 1, .7);
@@ -935,7 +973,7 @@ function reset() {
   useSend(); USE.n = 0; if (sent.start) track({ ev: 'leave' }); sent = {}; S.camT = [0, 0, 0, 0, 0, 0, 0]; $('flip').style.display = 'none'; if ($('fin').open) { S.fin = 0; $('fin').close(); } S.flip = S.belly = S.unf = 0; S.tipOk = false; rover.quaternion.identity();
   SUS.u = [-K.ground, 0, 0, 0, 0, 0]; S.climb = CAM.snap = 1; S.jamT = 0; Object.assign(S, { q: toQ(POSES.rest), v: [0, 0, 0, 0, 0, 0], open: 20 * D2R, held: null, lock: null, pose: WORLD ? { ...WORLD.start } : { x: -3.3, z: .25, yaw: 0 }, drv: [0, 0], typed: '', auto: null, goto: null, t: 0, fin: 0, eased: 0, saved: 0, penal: 0, done: {}, kbTouch: 0, goal: LAUNCH[Math.floor(Math.random() * LAUNCH.length)] });
   for (const g of [ST1, ST2]) { g.position.copy(g.home); g.updateMatrixWorld(true); } RACK.set(ST1.position.x, RACK.y, ST1.position.z - .22); door.min = door.v = door.px = 0;
-  for (const a of AXES) { a.x = a.toggle ? a.max : 0; if (a.toggle) { a.on = false; a.lamp.material = MAT.dark; } a.popped = a.was = false; a.touched = 0; a.apply(); } const at = (n, m) => { const o = OBJ[n]; Object.assign(o, { held: false, in: null, seat: null, ride: null, vy: 0, cool: 0, tw: 0, d: 0, up: null }); o.node.matrixWorld.copy(m); o.node.matrix.copy(m); };
+  for (const a of AXES) { a.x = a.toggle ? a.max : 0; if (a.toggle) { a.on = false; a.lamp.material = MAT.dark; } a.popped = a.was = false; a.touched = 0; a.apply(); } const at = (n, m) => { const o = OBJ[n]; Object.assign(o, { held: false, in: null, seat: null, ride: null, lid: null, vy: 0, cool: 0, tw: 0, d: 0, up: null }); o.node.matrixWorld.copy(m); o.node.matrix.copy(m); };
   at('cache', new M4().makeRotationY(-Math.PI / 2).setPosition(ST1.position.x - .02, .32 + CH / 2, ST1.position.z + .1)); at('tube', new M4().setPosition(RACK.x, RACK.y + .062, RACK.z)); OBJ.tube.seat = { par: scene, at: V(RACK.x, RACK.y + .062, RACK.z), y: 0 }; at('hose', holeM(HOLES.hose[0]).setPosition(hs.x, .42 + .03, hs.z)); at('key', new M4()); OBJ.key.in = HOLES.key[0]; OBJ.key.d = HOLES.key[0].depth; poseIn(OBJ.key);
   if (WORLD) { SUS.u = flat(); WORLD.lq = null; WORLD.om.set(0, 0, 0); WORLD.acc = WORLD.slip = 0; WORLD.fall = WORLD.last = null; WORLD.toys.reset(); } SUS.stop = [0, 0]; SUS.up = []; syncRover(); fkAll(); anchor(); drawScreen(); hud(); say(TOUCH ? 'Use the arrows to drive' : 'WASD drives. Esc shows the controls');
 }
