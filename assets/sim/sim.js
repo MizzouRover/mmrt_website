@@ -9,7 +9,7 @@ const J3OFF = Math.atan2(K.j[3].a[1], K.j[3].a[2]);               // the CAD was
 const slideDir = V(...K.slide), JP = K.j.map(j => V(...j.p)), JA = K.j.map(j => V(...j.a).normalize());
 const NAMES = ['Slide', 'J1 shoulder', 'J2 elbow', 'J3 forearm roll', 'J4 wrist bend', 'J5 claw roll'];
 const LIM = [[-.037, .343], [-20, 200], [-150, 150], [-270, 270], [-106, 85], [-90, 90]].map((l, i) => i ? l.map(x => x * D2R) : l);
-const VMAX = [.072, 30 * D2R, 40 * D2R, 60 * D2R, 60 * D2R, 120 * D2R], AMAX = [.35, 2.2, 2.8, 5, 5, 9];
+const VMAX = [.06, 30 * D2R, 40 * D2R, 60 * D2R, 60 * D2R, 120 * D2R], AMAX = [.35, 2.2, 2.8, 5, 5, 9], AHAND = [1.4, 3.8, 11.2, 20, 20, 36];   // slide: Pololu 4751 on an 8 mm lead screw. AHAND = by hand; J1 stops at 3.8 rad/s2 so 5 kg stretched out stays under its harmonic's 157 N·m peak
 const rotAbout = (p, a, q) => new M4().makeTranslation(p.x, p.y, p.z).multiply(new M4().makeRotationAxis(a, q)).multiply(new M4().makeTranslation(-p.x, -p.y, -p.z));
 function fk(q, raw) {
   const S = new M4().makeTranslation(slideDir.x * q[0], slideDir.y * q[0], slideDir.z * q[0]), o = [S]; let T = S;
@@ -545,7 +545,7 @@ function step(dt) {
     const wj = [1, 1, 1, 1, 1, 1].map((w, i) => 1); let d = dls(rows, E, wj, .012); for (let r = 0; r < 2; r++) { const bad = d.map((x, i) => (S.q[i] <= LIM[i][0] + 1e-4 && x < 0) || (S.q[i] >= LIM[i][1] - 1e-4 && x > 0)); if (!bad.some(Boolean)) break; bad.forEach((b, i) => { if (b) wj[i] = 1e-9; }); d = dls(rows, E, wj, .012); }
     want = d.map(x => x * 14); const m = Math.max(1, ...want.map((x, i) => Math.abs(x) / VMAX[i])); want = want.map(x => x / m);
   }
-  const q0 = S.q.slice(); for (let i = 0; i < 6; i++) { const a = (S.goto ? 1 : 4) * AMAX[i] * dt; S.v[i] += clamp(want[i] - S.v[i], -a, a); S.q[i] = clamp(S.q[i] + S.v[i] * dt, ...LIM[i]); if (S.q[i] == LIM[i][0] || S.q[i] == LIM[i][1]) S.v[i] = 0; } fkAll();
+  const q0 = S.q.slice(); for (let i = 0; i < 6; i++) { const a = (S.goto ? AMAX : AHAND)[i] * dt; S.v[i] += clamp(want[i] - S.v[i], -a, a); S.q[i] = clamp(S.q[i] + S.v[i] * dt, ...LIM[i]); if (S.q[i] == LIM[i][0] || S.q[i] == LIM[i][1]) S.v[i] = 0; } fkAll();
   followHeld(dt); for (const e of pull) { const pr = V().setFromMatrixPosition(toolR), Wi = rover.matrixWorld.clone().invert(), l = e.clone().transformDirection(Wi).multiplyScalar(e.length() * .5), J = jac(T, pr), dq = dls([0, 1, 2].map(r => J.map(c => c[0].getComponent(r))), [l.x, l.y, l.z], [1, 1, 1, .5, 1, .3], .03); for (let i = 0; i < 6; i++) S.q[i] = clamp(S.q[i] + dq[i], ...LIM[i]); } if (pull.length) { fkAll(); }
   if (resolve() > .02) { S.q = q0; if (dr) { S.q[5] = q5; fkAll(); anchor(); } S.v = [0, 0, 0, 0, 0, 0]; fkAll(); S.stuck = 1; } else S.stuck = 0; if (S.goto && S.contactT > .05) { S.goStuck = (S.goStuck || 0) + dt; if (S.goStuck > 1.2) { S.goto = null; S.goStuck = 0; anchor(); if (!S.auto) say('Something is in the way of that pose', 1); } } else S.goStuck = 0;
   if (S.held && S.held.free && !S.held.free.in) { const o = S.held.free; o.node.matrixWorld.multiplyMatrices(rover.matrixWorld.clone().multiply(toolR), S.held.rel); o.node.matrix.copy(o.node.matrixWorld); }
