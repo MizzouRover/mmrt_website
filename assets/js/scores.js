@@ -21,7 +21,7 @@ draw();
 
 const read = query => fetch(window.GAME_DATA + query).then(reply => reply.json());
 if (window.GAME_DATA) {
-  read('').then(times => { runs.push(...times.filter(run => run.time > 0 && run.name)); draw(); }).catch(() => {});
+  read('').then(times => { runs.push(...times.filter(run => run.time > 0 && run.name && !runs.some(mine => mine.me && mine.name === `${run.name} (this browser)` && Math.abs(mine.time - run.time) < 0.06))); draw(); }).catch(() => {});
   read('?stats=1').then(total => {
     if (!(total.runs > 0)) return;
     const set = (id, text) => { document.getElementById(id).textContent = text.toLocaleString('en-US'); };

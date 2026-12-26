@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.title %}{{ page.title }} - {% endif %}{{ site.title }}</title>
 <meta name="description" content="{{ site.description }}">
+<link rel="canonical" href="{{ page.url | remove: 'index.html' | remove: '.html' | absolute_url }}">
+<script>if (location.pathname.endsWith('.html')) history.replaceState(null, '', location.pathname.replace(/(index)?\.html$/, '') + location.search + location.hash)</script>
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="{{ site.title }}">
 <meta property="og:description" content="{{ site.description }}">
@@ -20,9 +22,9 @@
     {%- assign pages = "Home,Drive,Team,Partners,Docs" | split: "," -%}
     {%- for name in pages %}
     {%- if name == "Home" %}{% assign link = "/" %}{% else %}{% assign link = name | downcase | prepend: "/" | append: ".html" %}{% endif %}
-    <a href="{{ link | relative_url }}"{% if page.url == link %} aria-current="page"{% endif %}>{{ name }}</a>
+    <a href="{{ link | remove: '.html' | relative_url }}"{% if page.url == link %} aria-current="page"{% endif %}>{{ name }}</a>
     {%- endfor %}
-    <a class="button gold" href="{{ '/donate.html' | relative_url }}"{% if page.url == "/donate.html" %} aria-current="page"{% endif %}>Donate</a>
+    <a class="button gold" href="{{ '/donate' | relative_url }}"{% if page.url == "/donate.html" %} aria-current="page"{% endif %}>Donate</a>
   </nav>
 </header>
 <main>
