@@ -249,13 +249,13 @@ function swing(c, p, r) {                                          // the unlatc
   const l = p.clone().applyMatrix4(_i.copy(doorN.matrixWorld).invert()), z = l.z - (c.mover == latch ? .034 : .004), d = -(Math.sign(z) || 1) * clamp((r + (c.mover == latch ? .007 : .004) - Math.abs(z) + 1e-4) / Math.max(.06, l.x), 0, .12), m = door.set(door.x + d); door.hit = 1; return Math.abs(m) >= Math.abs(d) * .5;
 }
 function resolve() {                                               // push the arm out of whatever it overlaps; returns what is left
-  let left = 0, sp = spheres(), W0 = rover.matrixWorld, Wi = W0.clone().invert(); const heldAx = S.held && S.held.ax;
-  const near = COL.filter(c => c.on);
+  let left = 0, sp = spheres(), W0 = rover.matrixWorld, Wi = W0.clone().invert(); const heldAx = S.held ? S.held.ax : S.lock && S.closing && S.lock.g.axis && S.lock.g.axis();
+  const near = COL.filter(c => c.on), grip = S.lock && S.closing && !S.moving && !S.held;   // closing on a locked object: a fingertip brushing its neighbour must not stop the grip
   for (let it = 0; it < 6; it++) {
     let best = null; left = 0;
     for (const [i, p0, r, kind] of sp) { const p = p0.clone().applyMatrix4(T[i]).applyMatrix4(W0);
       const gy = terr(p.x, p.z); if (p.y - gy < r) { const pen = r - p.y + gy; if (pen > left) { left = pen; best = [p, V(0, 1, 0), pen, i, kind]; } }
-      for (const c of near) { if (c.self && (i < 2 || kind == 'load')) continue; if (heldAx && c.mover && (c.mover == heldAx || c.mover == door || c.mover == latch)) continue; const h = hit(c, p, r); if (!h || h[1] < 2e-5) continue; if (kind == 'load' && h[1] > .05) continue;
+      for (const c of near) { if (c.self && (i < 2 || kind == 'load') || grip && kind == 'tip') continue; if (heldAx && c.mover && (c.mover == heldAx || c.mover == door || c.mover == latch)) continue; const h = hit(c, p, r); if (!h || h[1] < 2e-5) continue; if (kind == 'load' && h[1] > .05) continue;
         if ((c.mover == door || c.mover == latch) && !door.locked()) { if (swing(c, p, r)) continue; } else if (c.mover && c.mover.push(p, h[0], h[1])) { S.contactT = .1; continue; } if (h[1] > left) { left = h[1]; best = [p, h[0], h[1], i, kind, c]; } } }
     if (!best) return 0;
     const pr = best[0].clone().applyMatrix4(Wi), n = best[1].clone().transformDirection(Wi), J = jac(T, pr), d = Math.min(best[2], .02); let dq;
@@ -282,6 +282,16 @@ function grab(c) {
     if (!o.in) o.node.matrixWorld.premultiply(new M4().makeTranslation(sh.x, sh.y, sh.z)); S.held.rel = Tw.clone().invert().multiply(o.node.matrixWorld); if (o.seat) { if (!o.in) o.seat = null; } }
   else { S.held.local = c.c.clone().applyMatrix4(g.node.matrixWorld.clone().invert()); S.held.x0 = ax.x; S.held.up = V(0, 1, 0).transformDirection(Tw); S.held.off = V().setFromMatrixPosition(Tw).sub(c.c).applyMatrix4(new M4().extractRotation(Tw).invert()); }
   say('Holding: ' + (ax == door ? 'door' : g.title));
+}
+// Green dot = it will grip. Closing locks onto the object; the lock lasts until the claw opens or is moved off it.
+// The pads swing forward and the gap shrinks as the claw closes, so with hands off the arm backs up and centres itself on the object.
+function keepLock(cl, op) {
+  if (op || S.held || S.auto || S.goto) return S.lock = null; if (!S.lock) { if (!cl || !S.cand) return; S.lock = { g: S.cand.g, x0: null }; }
+  const k = S.lock, Tw = rover.matrixWorld.clone().multiply(toolR), back = .055 * (1 - Math.cos(S.open)), pad = V(-back, 0, 0).applyMatrix4(Tw), m = k.g.node.matrixWorld, c = segNear(k.g.seg[0].clone().applyMatrix4(m), k.g.seg[1].clone().applyMatrix4(m), pad), l = c.clone().applyMatrix4(Tw.invert()); l.x += back;
+  if (l.x < -.075 || l.x > .03 || Math.abs(l.y) > .03 || Math.abs(l.z) > gap(S.open) / 2 + .02 || k.g.free && k.g.free.seat && k.g.free.seat.lockIn) return S.lock = null;
+  k.c = c; k.d = l.length(); if (!cl) return; if (S.moving) { k.x0 = null; return; } k.x0 ??= l.x;
+  const ez = Math.sign(l.z) * Math.max(0, Math.abs(l.z) - Math.max(0, gap(S.open) - k.g.w) / 2), ex = Math.min(0, l.x - k.x0); if (!ez && !ex) return;
+  const d = V().setFromMatrixPosition(S.tgt).sub(V().setFromMatrixPosition(toolR)), R = new M4().extractRotation(toolR), t = d.applyMatrix4(R.clone().invert()); if (ez) t.z = ez; if (ex) t.x = ex; S.tgt.setPosition(t.applyMatrix4(R).add(V().setFromMatrixPosition(toolR)));
 }
 function letGo(why) {
   const h = S.held; if (!h) return; S.held = null; if (h.free) { const o = h.free; o.held = false; if (!o.in) settle(o); } if (why) say(why, 1);
@@ -400,7 +410,7 @@ const ax = (a, b) => (cmd.has(a) ? 1 : 0) - (cmd.has(b) ? 1 : 0);
 // ---------- step ----------
 function step(dt) {
   if (S.running) { S.t += dt; S.camT[CAM.main] += dt; } S.slow = cmd.has('ShiftLeft') || cmd.has('ShiftRight'); const k = (S.slow ? .2 : 1) * S.speed; S.contactT -= dt; if (S.contactT <= 0) S.contact = 0; pull.length = 0;
-  if (S.flip) { if (S.flip == 1) tumble(dt); fkAll(); S.tgt = toolR.clone(); S.cand = null; for (const n of ['cache', 'tube', 'hose', 'key']) drop(OBJ[n], dt); return; }
+  if (S.flip) { if (S.flip == 1) tumble(dt); fkAll(); S.tgt = toolR.clone(); S.cand = S.lock = null; for (const n of ['cache', 'tube', 'hose', 'key']) drop(OBJ[n], dt); return; }
   const FWD = ax('KeyW', 'KeyS'), LEFT = ax('KeyA', 'KeyD'), UP = ax('KeyR', 'KeyF'), ROLL = ax('KeyE', 'KeyQ'), PIT = ax('KeyI', 'KeyK'), YAW = ax('KeyJ', 'KeyL'), any = FWD || LEFT || UP || ROLL || PIT || YAW;
   if (any && S.auto) stopAuto('Autonomous typing stopped by the operator'); if (any) S.goto = null;
   // drive
@@ -428,7 +438,7 @@ function step(dt) {
   if (resolve() > .02) { S.q = q0; if (dr) { S.q[5] = q5; fkAll(); anchor(); } S.v = [0, 0, 0, 0, 0, 0]; fkAll(); S.stuck = 1; } else S.stuck = 0; if (S.goto && S.contactT > .05) { S.goStuck = (S.goStuck || 0) + dt; if (S.goStuck > 1.2) { S.goto = null; S.goStuck = 0; anchor(); say('Something is in the way of that pose', 1); } } else S.goStuck = 0;
   if (S.held && S.held.free && !S.held.free.in) { const o = S.held.free; o.node.matrixWorld.multiplyMatrices(rover.matrixWorld.clone().multiply(toolR), S.held.rel); o.node.matrix.copy(o.node.matrixWorld); }
   // claw
-  const cl = cmd.has('Space') || S.closeCmd, op = cmd.has('KeyX'); S.closeCmd = 0; const gv = .75 * (S.slow ? .4 : 1) * dt; S.cand = S.held ? null : candidate();
+  const cl = cmd.has('Space') || S.closeCmd, op = cmd.has('KeyX'); S.closeCmd = 0; const gv = .75 * (S.slow ? .4 : 1) * dt; S.closing = cl; S.moving = any || Math.abs(S.drv[0]) + Math.abs(S.drv[1]) > .01; S.cand = S.held || S.lock ? null : candidate(); const had = S.lock; keepLock(cl, op); if (had) S.cand = S.held ? null : S.lock || candidate();
   if (op) { if (S.held) letGo(); S.open = Math.min(phiMax, S.open + gv); } else if (cl && !S.held) { const c = S.cand; S.open = Math.max(0, S.open - gv); if (c && gap(S.open) <= c.g.w) { S.open = Math.asin(c.g.w / .11); grab(c); } }
   // springs, switches, objects
   if (drawer.jam > 0) drawer.jam--; for (const a of AXES) { if (a.touched > 0) a.touched--; if (a.toggle && !a.touched) { const g = a.x < 0; if (g != a.on) { a.on = g; a.lamp.material = g ? MAT.green : MAT.dark; } const t = a.on ? a.min : a.max; if (a.x != t) a.set(a.x + clamp(t - a.x, -6 * dt, 6 * dt)); } if (a.spring != null && !a.touched && a.x > a.spring) a.set(Math.max(a.spring, a.x - .05 * dt)); }
@@ -555,7 +565,7 @@ function hudTick() {
 // ---------- run ----------
 function reset() {
   if (sent.start) track({ ev: 'leave' }); sent = {}; S.camT = [0, 0, 0, 0, 0]; $('fin').style.display = $('flip').style.display = 'none'; S.flip = S.belly = S.unf = 0; S.tipOk = false; rover.quaternion.identity();
-  SUS.u = [-K.ground, 0, 0, 0, 0, 0]; S.climb = 1; Object.assign(S, { q: toQ(POSES.rest), v: [0, 0, 0, 0, 0, 0], open: 20 * D2R, held: null, pose: { x: -3.3, z: .25, yaw: 0 }, drv: [0, 0], typed: '', auto: null, goto: null, t: 0, fin: 0, eased: 0, saved: 0, penal: 0, done: {}, kbTouch: 0, goal: LAUNCH[Math.floor(Math.random() * LAUNCH.length)] });
+  SUS.u = [-K.ground, 0, 0, 0, 0, 0]; S.climb = 1; Object.assign(S, { q: toQ(POSES.rest), v: [0, 0, 0, 0, 0, 0], open: 20 * D2R, held: null, lock: null, pose: { x: -3.3, z: .25, yaw: 0 }, drv: [0, 0], typed: '', auto: null, goto: null, t: 0, fin: 0, eased: 0, saved: 0, penal: 0, done: {}, kbTouch: 0, goal: LAUNCH[Math.floor(Math.random() * LAUNCH.length)] });
   for (const g of [ST1, ST2]) { g.position.copy(g.home); g.updateMatrixWorld(true); } RACK.set(ST1.position.x, RACK.y, ST1.position.z - .22); door.min = door.v = door.px = 0;
   for (const a of AXES) { a.x = a.toggle ? a.max : 0; if (a.toggle) { a.on = false; a.lamp.material = MAT.dark; } a.popped = a.was = false; a.touched = 0; a.apply(); } const at = (n, m) => { const o = OBJ[n]; Object.assign(o, { held: false, in: null, seat: null, ride: null, vy: 0, cool: 0, tw: 0, d: 0, up: null }); o.node.matrixWorld.copy(m); o.node.matrix.copy(m); };
   at('cache', new M4().makeRotationY(-Math.PI / 2).setPosition(ST1.position.x - .02, .32 + CH / 2, ST1.position.z + .1)); at('tube', new M4().setPosition(RACK.x, RACK.y + .062, RACK.z)); OBJ.tube.seat = { par: scene, at: V(RACK.x, RACK.y + .062, RACK.z), y: 0 }; at('hose', holeM(HOLES.hose[0]).setPosition(hs.x, .42 + .03, hs.z)); at('key', new M4()); OBJ.key.in = HOLES.key[0]; OBJ.key.d = HOLES.key[0].depth; poseIn(OBJ.key);
